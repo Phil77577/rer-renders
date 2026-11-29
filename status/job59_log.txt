@@ -6,3 +6,4 @@
 14:15:37 T1 wohnen fertig (341 s, Belichtung -0.10)
 14:22:04 T1 kind fertig (360 s, Belichtung -0.25)
 14:28:21 T1 bad fertig (341 s, Belichtung -0.28)
+14:33:57 T1 kueche fertig (313 s, Belichtung -0.24)
