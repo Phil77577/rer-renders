@@ -3,3 +3,4 @@
 13:12:36 Vorschau schlafen (62 s, Belichtung +0.16)
 13:13:54 Vorschau wohnen (61 s, Belichtung +1.03)
 13:15:16 Vorschau kind (65 s, Belichtung +0.09)
+13:16:36 Vorschau bad (63 s, Belichtung -0.04)
