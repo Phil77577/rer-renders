@@ -4,7 +4,7 @@
 <script>try { const t = JSON.parse(localStorage.getItem('immone-theme')); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lindenhain-Höfe – Wohnungsnavigator | RER</title>
+<title>Lindenhain-Höfe – Wohnungsnavigator | Immone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ button { cursor: pointer; }
 
 /* Kopf */
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 9; padding: env(safe-area-inset-top, 0px) 20px 0; height: calc(64px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; gap: 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--logo-bg); color: var(--coral); font-weight: 800; letter-spacing: .04em; font-size: 15px; flex: none; }
+.logo { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 13px; border-radius: 12px; background: var(--logo-bg); color: var(--coral); font-weight: 800; letter-spacing: -.01em; font-size: 16px; flex: none; } .logo b { font-weight: 800; } .logo .li { display: none; }
 .proj { min-width: 0; }
 .proj h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .proj p { margin: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -236,7 +236,7 @@ dialog::backdrop { background: rgba(0,41,65,.55); }
 @media (max-width: 1180px) and (min-width: 900px) { #belegung { width: 250px; } .viewbar { left: calc(50% + 180px); } }
 @media (max-width: 899px) {
   .bar { height: calc(58px + env(safe-area-inset-top, 0px)); padding-left: 14px; padding-right: 14px; gap: 10px; }
-  .logo { width: 38px; height: 38px; font-size: 13px; border-radius: 10px; }
+  .logo { min-width: 38px; height: 38px; padding: 0; font-size: 19px; border-radius: 10px; } .logo .lw { display: none; } .logo .li { display: inline; }
   .proj h1 { font-size: 15.5px; } .proj p { font-size: 12px; }
   .seg button { padding: 6px 11px; font-size: 13px; }
   #stage { top: calc(58px + env(safe-area-inset-top, 0px)); }
@@ -281,7 +281,7 @@ dialog::backdrop { background: rgba(0,41,65,.55); }
 </head>
 <body>
 <header class="bar">
-  <span class="logo" aria-label="RER">RER</span>
+  <span class="logo" aria-label="Immone"><b class="lw">Immone</b><b class="li">i</b></span>
   <div class="proj"><h1>Lindenhain-Höfe</h1><p>Bernau bei Berlin, 50 Wohnungen, Bezug Frühjahr 2027</p></div>
   <div class="seg" id="mode" role="group" aria-label="Angebotsart">
     <button data-mode="rent" aria-pressed="true">Mieten</button>
