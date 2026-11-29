@@ -90,7 +90,7 @@ label.f small { font-weight: 500; color: var(--muted); }
 
 /* Editor */
 .ed { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 14px; }
-.ed-main { display: grid; grid-template-rows: auto auto auto minmax(0,1fr); min-width: 0; padding: 0; overflow: hidden; }
+.ed-main { display: grid; grid-template-rows: auto auto auto auto minmax(0,1fr); min-width: 0; padding: 0; overflow: hidden; }
 .tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px; border-bottom: 1px solid var(--line); }
 .tools .t { height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-weight: 650; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .tools .t[aria-pressed="true"] { background: var(--pri); color: var(--pri-on); border-color: var(--pri); }
@@ -101,6 +101,10 @@ label.f small { font-weight: 500; color: var(--muted); }
 .tools.sub2::before { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
 #fxbar::before { content: 'Was setzen?'; } #rtbar::before { content: 'Raumtyp:'; }
 .ed-main.m-fixture #fxbar, .ed-main.m-room #rtbar { display: flex; }
+.ed-main:not(.m-fixture):not(.m-room) #tipbar { display: flex; }
+#tipbar { color: var(--ink-2); font-size: 13px; min-height: 46px; } #tipbar::before { content: 'Tipp:'; }
+.tools.sub2 { min-height: 46px; }
+.stage .hint { display: none; }
 .tools.sub2 .t { height: 30px; }
 .stage { position: relative; height: max(380px, calc(100vh - 330px)); background: var(--canvas); touch-action: none; }
 .stage svg.cv { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
@@ -584,6 +588,7 @@ function vPruefen() {
         <label class="sr" for="fxtype">Ausstattung</label><select class="sel" id="fxtype">${Object.entries(FX).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>
       </div>
       <div class="tools sub2" id="fxbar">${Object.entries(FX).map(([k, v]) => `<button class="t" type="button" data-fx="${k}" aria-pressed="${edState.fxtype === k}">${v[0]}</button>`).join('')}</div>
+      <div class="tools sub2" id="tipbar"><span id="tiptext"></span></div>
       <div class="tools sub2" id="rtbar">${Object.entries(RT).map(([k, n]) => `<button class="t" type="button" data-rt="${k}" aria-pressed="${edState.rtype === k}">${n}</button>`).join('')}</div>
       <div class="stage" id="stage"><svg class="cv" id="cv" aria-label="Grundriss-Editor"></svg>
         <div class="scalebox" id="scalebox"><label for="scalem">Abstand in Metern</label><input class="inp" id="scalem" inputmode="decimal" placeholder="z. B. 8,40"><button class="btn pri" type="button" id="scaleok">Übernehmen</button><button class="btn" type="button" id="scalex">Abbrechen</button></div>
@@ -675,7 +680,8 @@ function setTool(t, silent) {
   $$('#tools [data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
   const st = $('#stage'); if (st) st.className = 'stage t-' + t;
   const em = document.querySelector('.ed-main'); if (em) em.className = 'card ed-main m-' + t;
-  if ($('#hint')) $('#hint').textContent = (p && !p.ppm && t === 'scale' ? 'Zuerst den Maßstab festlegen: ' : '') + HINTS[t];
+  const htxt = (p && !p.ppm && t === 'scale' ? 'Zuerst den Maßstab festlegen: ' : '') + HINTS[t];
+  if ($('#hint')) $('#hint').textContent = htxt; if ($('#tiptext')) $('#tiptext').textContent = htxt;
   draw();
 }
 function applyScale() {
