@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root { --navy: #002941; --coral: #FF6574; --paper: #F5F3EE; --surface: #FFFFFF; --ink: #1F3443; --muted: #5B7686; --line: #E0E4E4; --pri: #002941; --pri-on: #fff; --room: rgba(47,98,128,.14); --room-line: #2F6280; --cur: #DCEAF1; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --navy: #1A1C1D; --paper: #222526; --surface: #2B2E30; --ink: #EEF1F4; --muted: #9EA6AD; --line: #3B3F42; --pri: #CCDCEF; --pri-on: #1A1C1D; --room: rgba(204,220,239,.12); --room-line: #CCDCEF; --cur: rgba(204,220,239,.35); color-scheme: dark; } }
-:root[data-theme="dark"] { --navy: #1A1C1D; --paper: #222526; --surface: #2B2E30; --ink: #EEF1F4; --muted: #9EA6AD; --line: #3B3F42; --pri: #CCDCEF; --pri-on: #1A1C1D; --room: rgba(204,220,239,.12); --room-line: #CCDCEF; --cur: rgba(204,220,239,.35); color-scheme: dark; }
+:root { --navy: #002941; --coral: #FF6574; --paper: #F5F3EE; --surface: #FFFFFF; --ink: #1F3443; --muted: #5B7686; --line: #E0E4E4; --pri: #002941; --pri-on: #fff; --room: rgba(47,98,128,.14); --room-line: #2F6280; --cur: #DCEAF1; --wall: #002941; --roomf: #FCFBF8; --hov: #EAF2F6; --hatch: #B9CBD6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --navy: #1A1C1D; --paper: #222526; --surface: #2B2E30; --ink: #EEF1F4; --muted: #9EA6AD; --line: #3B3F42; --pri: #CCDCEF; --pri-on: #1A1C1D; --room: rgba(204,220,239,.12); --room-line: #CCDCEF; --cur: #3E4A55; --wall: #CCDCEF; --roomf: #2B2E30; --hov: #33373A; --hatch: #56616B; color-scheme: dark; } }
+:root[data-theme="dark"] { --navy: #1A1C1D; --paper: #222526; --surface: #2B2E30; --ink: #EEF1F4; --muted: #9EA6AD; --line: #3B3F42; --pri: #CCDCEF; --pri-on: #1A1C1D; --room: rgba(204,220,239,.12); --room-line: #CCDCEF; --cur: #3E4A55; --wall: #CCDCEF; --roomf: #2B2E30; --hov: #33373A; --hatch: #56616B; color-scheme: dark; }
 * { box-sizing: border-box; } html, body { margin: 0; height: 100%; }
 body { font-family: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif; background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden; }
 header { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--navy); color: #fff; flex-wrap: wrap; }
@@ -26,9 +26,15 @@ main { position: relative; min-height: 0; }
 .plan { position: absolute; left: 14px; bottom: 14px; width: min(320px, 46vw); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; box-shadow: 0 8px 24px -12px rgba(0,0,0,.4); }
 .plan svg { width: 100%; height: auto; display: block; -webkit-user-select: none; user-select: none; }
 .plan g[data-r] { cursor: pointer; } .plan g[data-r]:focus { outline: none; }
-.plan rect.rm { fill: var(--room); stroke: var(--room-line); }
+.plan rect.wall { fill: var(--wall); }
+.plan rect.rm { fill: var(--roomf); }
 .plan g.cur rect.rm { fill: var(--cur); }
-.plan text { fill: var(--ink); font-weight: 700; pointer-events: none; }
+.plan g[data-r]:hover rect.rm { fill: var(--hov); }
+.plan rect.bal { fill: url(#hatch); } .plan rect.balo { fill: none; stroke: var(--wall); stroke-width: .04; stroke-dasharray: .14 .1; }
+.plan rect.balhit { fill: transparent; } .plan g.cur rect.balhit { fill: rgba(127,166,184,.25); }
+.plan .hl { stroke: var(--hatch); stroke-width: .03; }
+.plan line.win { stroke: #7FA6B8; stroke-width: .09; } .plan line.ent { stroke: #FF6574; stroke-width: .08; stroke-linecap: round; }
+.plan text { fill: var(--ink); font-weight: 750; pointer-events: none; } .plan text.a { font-weight: 550; fill: var(--muted); }
 .tag { position: absolute; right: 14px; bottom: 14px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 8px; }
 .load { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(0,41,65,.85); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; display: none; }
 .load.on { display: block; }
@@ -78,19 +84,49 @@ view.addEventListener('pointerup', () => { drag = null; });
 view.addEventListener('wheel', e => { e.preventDefault(); fov = Math.max(35, Math.min(95, fov + e.deltaY * 0.04)); camera.fov = fov; camera.updateProjectionMatrix(); }, { passive: false });
 (function loop() { requestAnimationFrame(loop); const phi = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon); camera.lookAt(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)); renderer.render(scene, camera); })();
 function drawPlan(sp) {
-  const rects = sp.rooms.flatMap(r => [r.rect].concat(r.parts || [])).concat(sp.balcony ? [sp.balcony].concat(sp.balcony_parts || []) : []);
-  const x0 = Math.min(...rects.map(r => r[0])) - .3, x1 = Math.max(...rects.map(r => r[2])) + .3, y0 = Math.min(...rects.map(r => r[1])) - .3, y1 = Math.max(...rects.map(r => r[3])) + .3;
-  const Y = y => y1 - y + y0; let s = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Grundriss">`;
-  const g = (id, rs, label) => { const big = rs[0]; return `<g data-r="${id}" ${cams[id] ? 'tabindex="0" role="button"' : ''}>${rs.map(([a, b, c, d]) => `<rect class="rm" x="${a}" y="${Y(d)}" width="${c - a}" height="${d - b}" stroke-width=".05"/>`).join('')}<text x="${(big[0] + big[2]) / 2}" y="${Y((big[1] + big[3]) / 2)}" font-size=".38" text-anchor="middle">${label}</text></g>`; };
-  if (sp.balcony) s += g('balkon', [sp.balcony].concat(sp.balcony_parts || []), 'Balkon');
-  sp.rooms.forEach(r => { s += g(r.id, [r.rect].concat(r.parts || []), NAMES[r.type] || r.name); });
+  const RR = r => [r.rect].concat(r.parts || []);
+  const bal = sp.balcony ? [sp.balcony].concat(sp.balcony_parts || []) : [];
+  const all = sp.rooms.flatMap(RR).concat(bal);
+  const pad = .45, x0 = Math.min(...all.map(r => r[0])) - pad, x1 = Math.max(...all.map(r => r[2])) + pad, y0 = Math.min(...all.map(r => r[1])) - pad, y1 = Math.max(...all.map(r => r[3])) + pad;
+  const Y = y => y1 - y + y0, W = .24;
+  const R = (q, e = 0, cls = '', extra = '') => `<rect ${cls ? `class="${cls}"` : ''} x="${q[0] - e}" y="${Y(q[3]) - e}" width="${q[2] - q[0] + 2 * e}" height="${q[3] - q[1] + 2 * e}" ${extra}/>`;
+  let s = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Grundriss"><defs><pattern id="hatch" width=".25" height=".25" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2=".25" class="hl"/></pattern></defs>`;
+  bal.forEach(q => { s += R(q, 0, 'bal'); });
+  if (bal.length) { const ob = bal.map(q => [q[0], q[1], q[2], q[3]]); s += ob.map(q => R(q, 0, 'balo')).join(''); }
+  // Wände: alle Räume mit Wanddicke dunkel, darüber die Räume hell -> Lücken zwischen Räumen werden Wand
+  sp.rooms.forEach(r => RR(r).forEach(q => { s += R(q, W / 2 + .03, 'wall'); }));
+  // kleine Zwischenräume (Schächte, Lücken < 80 cm) zwischen Räumen ebenfalls als Wand
+  const rects = sp.rooms.flatMap(RR);
+  rects.forEach((a, i) => rects.forEach((b, j) => { if (i === j) return;
+    const ox0 = Math.max(a[0], b[0]), ox1 = Math.min(a[2], b[2]), oy0 = Math.max(a[1], b[1]), oy1 = Math.min(a[3], b[3]);
+    if (ox1 - ox0 > .2 && b[1] - a[3] > 0 && b[1] - a[3] < .8) s += R([ox0, a[3], ox1, b[1]], 0, 'wall');
+    if (oy1 - oy0 > .2 && b[0] - a[2] > 0 && b[0] - a[2] < .8) s += R([a[2], oy0, b[0], oy1], 0, 'wall'); }));
+  sp.rooms.forEach(r => { s += `<g data-r="${r.id}" ${cams[r.id] ? 'tabindex="0" role="button"' : ''}>${RR(r).map(q => R(q, .006, 'rm')).join('')}</g>`; });
+  // Türöffnungen (hell über der Wand)
+  const R_ = Object.fromEntries(sp.rooms.map(r => [r.id, r]));
+  const edge = (q, sd) => sd === 'N' ? q[3] : sd === 'S' ? q[1] : sd === 'E' ? q[2] : q[0];
+  const rectOf = (r, part) => (part != null && part >= 0 && r.parts && r.parts[part]) ? r.parts[part] : r.rect;
+  (sp.doors || []).forEach(d => { const a = R_[d.a], b = R_[d.b]; if (!a || !b) return; const qa = rectOf(a, d.part ? d.part[0] : -1), qb = rectOf(b, d.part ? d.part[1] : -1);
+    const ea = edge(qa, d.side[0]), eb = edge(qb, d.side[1]), lo = Math.min(ea, eb) - .02, hi = Math.max(ea, eb) + .02, h = d.w / 2;
+    s += (d.side[0] === 'N' || d.side[0] === 'S') ? `<rect class="rm door" x="${d.c - h}" y="${Y(hi)}" width="${d.w}" height="${hi - lo}"/>` : `<rect class="rm door" x="${lo}" y="${Y(d.c + h)}" width="${hi - lo}" height="${d.w}"/>`; });
+  // Fenster
+  (sp.windows || []).forEach(w => { const r = R_[w.room]; if (!r) return; const q = rectOf(r, w.part), e = edge(q, w.side), h = w.w / 2, o = (w.side === 'N' || w.side === 'E') ? W / 2 : -W / 2;
+    s += (w.side === 'N' || w.side === 'S') ? `<line class="win" x1="${w.c - h}" y1="${Y(e + o)}" x2="${w.c + h}" y2="${Y(e + o)}"/>` : `<line class="win" x1="${e + o}" y1="${Y(w.c - h)}" x2="${e + o}" y2="${Y(w.c + h)}"/>`; });
+  // Eingang
+  if (sp.entry && R_[sp.entry.room]) { const e_ = sp.entry, q = rectOf(R_[e_.room], e_.part), e = edge(q, e_.side), o = (e_.side === 'N' || e_.side === 'E') ? 1 : -1;
+    s += (e_.side === 'N' || e_.side === 'S') ? `<rect class="rm door" x="${e_.c - .5}" y="${Y(Math.max(e, e + o * (W + .06)))}" width="1" height="${W + .06}"/><line class="ent" x1="${e_.c - .45}" y1="${Y(e + o * (W + .12))}" x2="${e_.c + .45}" y2="${Y(e + o * (W + .12))}"/>` : `<rect class="rm door" x="${Math.min(e, e + o * (W + .06))}" y="${Y(e_.c + .5)}" width="${W + .06}" height="1"/><line class="ent" x1="${e + o * (W + .12)}" y1="${Y(e_.c - .45)}" x2="${e + o * (W + .12)}" y2="${Y(e_.c + .45)}"/>`; }
+  // Beschriftung
+  const area = r => RR(r).reduce((a, q) => a + (q[2] - q[0]) * (q[3] - q[1]), 0);
+  sp.rooms.forEach(r => { const q = r.rect, nm = NAMES[r.type] || r.name, fs = Math.min(.42, Math.max(.2, Math.min(q[2] - q[0], q[3] - q[1]) / 5), (q[2] - q[0] - .15) / (nm.length * .6));
+    s += `<text x="${(q[0] + q[2]) / 2}" y="${Y((q[1] + q[3]) / 2) - fs * .1}" font-size="${fs}" text-anchor="middle">${NAMES[r.type] || r.name}</text><text class="a" x="${(q[0] + q[2]) / 2}" y="${Y((q[1] + q[3]) / 2) + fs * 1.05}" font-size="${fs * .82}" text-anchor="middle">${area(r).toFixed(1).replace('.', ',')} m²</text>`; });
+  if (bal.length) { const q = bal.reduce((a, b) => (b[2] - b[0]) * (b[3] - b[1]) > (a[2] - a[0]) * (a[3] - a[1]) ? b : a); s += `<g data-r="balkon" ${cams.balkon ? 'tabindex="0" role="button"' : ''}>${bal.map(b => R(b, 0, 'balhit')).join('')}</g><text x="${(q[0] + q[2]) / 2}" y="${Y((q[1] + q[3]) / 2)}" font-size=".3" text-anchor="middle">Balkon</text>`; }
   s += '</svg>'; document.getElementById('plan').innerHTML = s;
   document.querySelectorAll('.plan g[data-r]').forEach(el => { if (cams[el.dataset.r]) { el.addEventListener('click', () => load(el.dataset.r)); el.addEventListener('keydown', e => { if (e.key === 'Enter') load(el.dataset.r); }); el.addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefault(); }); } });
 }
 fetch(`innen/${TYP}/plan.json?v=${V}`).then(r => r.json()).then(sp => {
   plan = sp; cams = sp.kameras || {};
   document.getElementById('title').textContent = 'Vorschau ' + (sp.titel || TYP);
-  const order = ['flur', 'wohnen', 'kueche', 'schlafen', 'kind', 'bad', 'balkon'];
+  const order = ['flur', 'wohnen', 'kueche', 'schlafen', 'kind', 'bad', 'abstell', 'balkon'];
   const ids = Object.keys(cams).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
   document.getElementById('rooms').innerHTML = ids.map(id => { const r = sp.rooms.find(x => x.id === id); return `<button type="button" data-r="${id}">${id === 'balkon' ? 'Balkon' : (NAMES[r && r.type] || id)}</button>`; }).join('');
   document.querySelectorAll('#rooms button').forEach(b => b.addEventListener('click', () => load(b.dataset.r)));
