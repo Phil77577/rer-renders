@@ -9,3 +9,4 @@
 14:33:57 T1 kueche fertig (313 s, Belichtung -0.24)
 14:40:18 T1 flur fertig (358 s, Belichtung -0.74)
 14:43:16 T1 balkon fertig (156 s, Belichtung -0.48)
+14:43:18 ALLE FERTIG
