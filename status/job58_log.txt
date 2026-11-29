@@ -7,3 +7,4 @@
 13:17:46 Vorschau kueche (53 s, Belichtung +1.73)
 13:19:09 Vorschau flur (66 s, Belichtung -0.09)
 13:20:07 Vorschau balkon (42 s, Belichtung -0.49)
+13:20:09 VORSCHAU FERTIG
