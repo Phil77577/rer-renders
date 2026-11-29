@@ -1,3 +1,4 @@
 13:10:41 Regeln [["bett", "N"], ["schrank", "S"], ["kueche", null], ["tv", "N"], ["sofa", "frei"], ["essgruppe", [7.15, 5.3]], ["sideboard", null], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", "E"], ["baumregal", null], ["waschtisch", "W"], ["wc", "E"], ["handtuch", "E"], ["kueche_raum", "W"], ["schuhschrank", "W"]]
 13:10:45 Kameras {"schlafen": [9.1, 8.5, 1.5], "wohnen": [5.88, 5.29, 1.5], "kind": [0.8, 3.3, 1.5], "bad": [3.33, 3.64, 1.5], "kueche": [6.13, 1.64, 1.5], "flur": [3.56, 5.08, 1.5], "balkon": [10.53, 2.38, 1.5]}
 13:12:36 Vorschau schlafen (62 s, Belichtung +0.16)
+13:13:54 Vorschau wohnen (61 s, Belichtung +1.03)
