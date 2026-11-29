@@ -2,3 +2,4 @@
 14:01:18 Kameras {"schlafen": [9.1, 8.5, 1.5], "wohnen": [5.88, 5.29, 1.5], "kind": [0.8, 3.3, 1.5], "bad": [3.33, 3.64, 1.5], "kueche": [6.13, 1.64, 1.5], "flur": [2.18, 5.38, 1.5], "balkon": [10.53, 2.38, 1.5]}
 14:02:49 Kontrolle bad (44 s)
 14:03:46 Kontrolle kueche (38 s)
+14:09:20 T1 schlafen fertig (311 s, Belichtung -0.08)
