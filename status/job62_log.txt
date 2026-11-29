@@ -7,3 +7,4 @@
 17:32:18 T1 kind fertig (385 s)
 17:38:52 T1 bad fertig (366 s)
 17:45:36 T1 flur fertig (371 s)
+17:53:11 T1 abstell fertig (419 s)
