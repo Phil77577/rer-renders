@@ -130,7 +130,7 @@ label.f small { font-weight: 500; color: var(--muted); }
 .cv .rm rect.pt { stroke-dasharray: 6 4; }
 .cv .lbl { fill: var(--pl-ink); font-weight: 750; paint-order: stroke; stroke: var(--pl-bg); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .cv .lbl .a { font-weight: 600; fill: var(--pl-ink2); }
-.cv .bal rect { fill: none; stroke: var(--room-line); stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.cv .bal rect { fill: rgba(47,98,128,.06); stroke: var(--room-line); stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
 .cv .bal.sel rect { stroke: var(--sel); }
 .cv .dr line { stroke: #2BB673; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .cv .wn line { stroke: #4A90C2; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -517,10 +517,11 @@ function validate(p) {
   if (!out.some(c => c.lvl !== 'ok')) out.push({ lvl: 'ok', msg: 'Alle Prüfungen bestanden.' });
   return out;
 }
+function balArea(p) { const b = p.spec.balcony; return b ? RECTS(b).reduce((s, q) => s + ra(q), 0) / (p.ppm * p.ppm) : 0; }
 function wohnflaeche(p) {
   if (!p.ppm) return 0;
   let a = p.spec.rooms.reduce((s, r) => s + m2(p, r), 0);
-  if (p.spec.balcony) a += 0.25 * ((p.spec.balcony.r[2] - p.spec.balcony.r[0]) / p.ppm) * ((p.spec.balcony.r[3] - p.spec.balcony.r[1]) / p.ppm);
+  if (p.spec.balcony) a += 0.25 * balArea(p);
   return a;
 }
 
@@ -544,7 +545,7 @@ function exportSpec(p) {
     fixtures: sp.fixtures.map(f => { const r = roomAt(sp, f.x, f.y); return { type: f.type, room: r ? ids[r.id] : null, x: X(f.x), y: Y(f.y), rot: f.rot }; }),
     etage: 0, anzahl: p.count, etagen: p.etagen
   };
-  if (sp.balcony) out.balcony = [X(sp.balcony.r[0]), Y(sp.balcony.r[3]), X(sp.balcony.r[2]), Y(sp.balcony.r[1])];
+  if (sp.balcony) { out.balcony = [X(sp.balcony.r[0]), Y(sp.balcony.r[3]), X(sp.balcony.r[2]), Y(sp.balcony.r[1])]; if (sp.balcony.parts && sp.balcony.parts.length) out.balcony_parts = sp.balcony.parts.map(q => [X(q[0]), Y(q[3]), X(q[2]), Y(q[1])]); }
   return out;
 }
 
@@ -556,7 +557,7 @@ const HINTS = {
   pan: 'Ziehen verschiebt den Plan · Mausrad zoomt',
   scale: 'Zwei Punkte mit bekanntem Abstand anklicken (z. B. eine Maßkette), dann Länge eingeben',
   room: 'Raum als Rechteck aufziehen – Kanten rasten an Nachbarräumen ein (Wand 12 cm)',
-  part: 'Raum anklicken (Auswählen), dann die Ecke/Nische als Rechteck direkt daneben aufziehen – wird Teil desselben Raums, ohne Wand',
+  part: 'Raum oder Balkon anklicken (Auswählen), dann die Ecke/Nische als Rechteck direkt daneben aufziehen – wird Teil davon, ohne Wand',
   door: 'Auf die Wand zwischen zwei Räumen klicken',
   window: 'Auf eine Außenwand klicken',
   entry: 'Auf die Außenwand klicken, an der die Wohnungstür liegt',
@@ -633,7 +634,7 @@ function wallSnap(p, r) {
   const t = 14 * pxPerScreen(), out = r.slice(), hit = [0, 0, 0, 0], N = 32;
   const edge = (fixed0, fixed1, horiz, cur, dir) => {
     let best = null;
-    for (let v = cur - t; v <= cur + t; v += 1 / G.k) {
+    for (let v = Math.round((cur - t) * G.k) / G.k; v <= cur + t; v += 1 / G.k) {
       let s = 0;
       for (let i = 0; i < N; i++) {
         const u = fixed0 + (fixed1 - fixed0) * (0.1 + 0.8 * i / (N - 1));
@@ -691,6 +692,7 @@ function snapRect(p, r, ignore) {
   const th = 10 * pxPerScreen(), gap = WALL * p.ppm, out = r.slice();
   const xs = [], ys = [];
   p.spec.rooms.forEach(o => { if (o === ignore) return; RECTS(o).forEach(q => { xs.push(q[0], q[2], q[0] - gap, q[2] + gap); ys.push(q[1], q[3], q[1] - gap, q[3] + gap); }); });
+  if (p.spec.balcony) RECTS(p.spec.balcony).forEach(q => { xs.push(q[0], q[2]); ys.push(q[1], q[3]); });
   const sn = (v, arr) => { let b = v, d = th; arr.forEach(a => { if (Math.abs(a - v) < d) { d = Math.abs(a - v); b = a; } }); return b; };
   out[0] = sn(r[0], xs); out[2] = sn(r[2], xs); out[1] = sn(r[1], ys); out[3] = sn(r[3], ys);
   return out;
@@ -771,9 +773,13 @@ function setupCanvas(p) {
     if (d.kind === 'new') {
       let r = [Math.min(d.x0, d.x1), Math.min(d.y0, d.y1), Math.max(d.x0, d.x1), Math.max(d.y0, d.y1)];
       if (r[2] - r[0] < 0.6 * p.ppm || r[3] - r[1] < 0.6 * p.ppm) { draw(); toast('Raum ist zu klein – größer aufziehen'); return; }
-      r = edState.tool === 'balcony' ? snapRect(p, r) : snapNew(p, r);
+      r = (edState.tool === 'balcony' || (edState.tool === 'part' && edState.sel === 'balcony')) ? snapRect(p, r) : snapNew(p, r);
       if (edState.tool === 'part') {
         const tol = 0.05 * p.ppm, touches = rm => RECTS(rm).some(q => wallsRR(p, q, r, tol).length);
+        if (edState.sel === 'balcony' && p.spec.balcony) {
+          if (!RECTS(p.spec.balcony).some(q => wallsRR(p, q, r, tol).length)) { draw(); toast('Die Erweiterung muss direkt an den Balkon grenzen'); return; }
+          p.spec.balcony.parts = (p.spec.balcony.parts || []).concat([r]); p.checked = false; save(); draw(); refreshSide(); toast('Erweiterung zum Balkon hinzugefügt'); return;
+        }
         const selRm = p.spec.rooms.find(x => x.id === edState.sel);
         const host = (selRm && touches(selRm)) ? selRm : p.spec.rooms.find(touches);
         if (!host) { draw(); toast('Die Erweiterung muss direkt an den Raum grenzen'); return; }
@@ -823,7 +829,7 @@ function draw() {
   const vb = edState.vb; sv.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const sp = p.spec, k = pxPerScreen(), fs = 13 * k, sel = edState.sel;
   let h = edState.img ? `<image href="${edState.img}" x="0" y="0" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>` : '';
-  if (sp.balcony) { const b = sp.balcony.r; h += `<g class="bal ${sel === 'balcony' ? 'sel' : ''}" data-id="balcony"><rect x="${b[0]}" y="${b[1]}" width="${b[2] - b[0]}" height="${b[3] - b[1]}" fill="transparent"/></g>`; }
+  if (sp.balcony) { h += `<g class="bal ${sel === 'balcony' ? 'sel' : ''}" data-id="balcony">${RECTS(sp.balcony).map(b => `<rect x="${b[0]}" y="${b[1]}" width="${b[2] - b[0]}" height="${b[3] - b[1]}" fill="transparent"/>`).join('')}</g>`; }
   let labels = '';
   sp.rooms.forEach(r => {
     const lx = r.r[0] + 6 * k, ly = r.r[1] + 6 * k;
@@ -874,7 +880,7 @@ function renderProps(p) {
     <label class="f"><span><input type="checkbox" data-f="tuer" ${wn.sill < 0.05 ? 'checked' : ''}> Balkon- / Terrassentür (bodentief)</span></label><button class="btn danger" type="button" data-del>${ico('trash')}Fenster löschen</button></div>`;
   else if (fx) h += `<div class="props"><div class="kv"><span>Ausstattung</span><b>${FX[fx.type][0]}</b></div><div class="row"><button class="btn" type="button" data-rot>Drehen 90°</button><button class="btn danger" type="button" data-del>${ico('trash')}Löschen</button></div></div>`;
   else if (id === 'entry' && sp.entry) h += `<div class="props"><div class="kv"><span>Wohnungseingang</span><b>${esc((sp.rooms.find(r => r.id === sp.entry.room) || {}).name)}</b></div><button class="btn danger" type="button" data-del>${ico('trash')}Eingang löschen</button></div>`;
-  else if (id === 'balcony' && sp.balcony) h += `<div class="props"><div class="kv"><span>Balkon</span><b>${nf1.format(((sp.balcony.r[2] - sp.balcony.r[0]) / p.ppm) * ((sp.balcony.r[3] - sp.balcony.r[1]) / p.ppm))} m²</b></div><button class="btn danger" type="button" data-del>${ico('trash')}Balkon löschen</button></div>`;
+  else if (id === 'balcony' && sp.balcony) h += `<div class="props"><div class="kv"><span>Balkon</span><b>${nf1.format(balArea(p))} m²</b></div>${sp.balcony.parts && sp.balcony.parts.length ? `<div class="kv"><span>Erweiterungen</span><b>${sp.balcony.parts.length}</b></div><button class="btn" type="button" data-unpartb>Letzte Erweiterung entfernen</button>` : ''}<button class="btn" type="button" data-addpart>Ecke / Einmündung ergänzen</button><button class="btn danger" type="button" data-del>${ico('trash')}Balkon löschen</button></div>`;
   else h += `<p class="sub" style="margin:0">Mit „Auswählen“ ein Element anklicken, um es zu bearbeiten.</p>`;
   el.innerHTML = h;
   const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
@@ -888,6 +894,7 @@ function renderProps(p) {
   const d = el.querySelector('[data-del]'); if (d) d.addEventListener('click', delSel);
   const up = el.querySelector('[data-unpart]'); if (up) up.addEventListener('click', () => { rm.parts.pop(); sp.windows = sp.windows.filter(w => !(w.room === rm.id && w.pi >= rm.parts.length)); if (sp.entry && sp.entry.room === rm.id && sp.entry.pi >= rm.parts.length) sp.entry = null; p.checked = false; save(); draw(); refreshSide(); });
   const ap = el.querySelector('[data-addpart]'); if (ap) ap.addEventListener('click', () => setTool('part'));
+  const ub = el.querySelector('[data-unpartb]'); if (ub) ub.addEventListener('click', () => { sp.balcony.parts.pop(); p.checked = false; save(); draw(); refreshSide(); });
   const ro = el.querySelector('[data-rot]'); if (ro) ro.addEventListener('click', () => { fx.rot = (fx.rot + 90) % 360; p.checked = false; save(); draw(); });
 }
 
@@ -966,11 +973,11 @@ function vStil() {
 
 // ---------- 6 Freigabe ----------
 function sketch(p) {
-  const e = exportSpec(p), all = e.rooms.flatMap(r => [r.rect]).concat(e.balcony ? [e.balcony] : []);
+  const e = exportSpec(p), all = e.rooms.flatMap(r => [r.rect].concat(r.parts || [])).concat(e.balcony ? [e.balcony].concat(e.balcony_parts || []) : []);
   const x0 = Math.min(...all.map(r => r[0])) - 0.5, x1 = Math.max(...all.map(r => r[2])) + 0.5, y0 = Math.min(...all.map(r => r[1])) - 0.5, y1 = Math.max(...all.map(r => r[3])) + 0.5;
   const Y = y => y1 - y + y0;
   let s = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Skizze ${esc(p.name)}">`;
-  if (e.balcony) { const b = e.balcony; s += `<rect x="${b[0]}" y="${Y(b[3])}" width="${b[2] - b[0]}" height="${b[3] - b[1]}" fill="none" stroke="var(--room-line)" stroke-width=".05" stroke-dasharray=".2 .12"/>`; }
+  if (e.balcony) [e.balcony].concat(e.balcony_parts || []).forEach(b => { s += `<rect x="${b[0]}" y="${Y(b[3])}" width="${b[2] - b[0]}" height="${b[3] - b[1]}" fill="none" stroke="var(--room-line)" stroke-width=".05" stroke-dasharray=".2 .12"/>`; });
   e.rooms.forEach(r => { const [a, b, c, d] = r.rect; s += `<rect x="${a}" y="${Y(d)}" width="${c - a}" height="${d - b}" fill="var(--room)" stroke="var(--room-line)" stroke-width=".06"/><text x="${(a + c) / 2}" y="${Y((b + d) / 2)}" font-size=".34" text-anchor="middle" fill="var(--ink)" font-weight="700">${esc(r.name)}</text>`; });
   s += '</svg>'; return s;
 }
