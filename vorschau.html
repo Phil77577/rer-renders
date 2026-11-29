@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script>try { const t = JSON.parse(localStorage.getItem('immone-theme')); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Immone – Vorschau</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #002941; --coral: #FF6574; --paper: #F5F3EE; --surface: #FFFFFF; --ink: #1F3443; --muted: #5B7686; --line: #E0E4E4; --pri: #002941; --pri-on: #fff; --room: rgba(47,98,128,.14); --room-line: #2F6280; --cur: #DCEAF1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --navy: #1A1C1D; --paper: #222526; --surface: #2B2E30; --ink: #EEF1F4; --muted: #9EA6AD; --line: #3B3F42; --pri: #CCDCEF; --pri-on: #1A1C1D; --room: rgba(204,220,239,.12); --room-line: #CCDCEF; --cur: rgba(204,220,239,.35); color-scheme: dark; } }
+:root[data-theme="dark"] { --navy: #1A1C1D; --paper: #222526; --surface: #2B2E30; --ink: #EEF1F4; --muted: #9EA6AD; --line: #3B3F42; --pri: #CCDCEF; --pri-on: #1A1C1D; --room: rgba(204,220,239,.12); --room-line: #CCDCEF; --cur: rgba(204,220,239,.35); color-scheme: dark; }
+* { box-sizing: border-box; } html, body { margin: 0; height: 100%; }
+body { font-family: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif; background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden; }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--navy); color: #fff; flex-wrap: wrap; }
+header .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--coral); color: #1A1C1D; display: grid; place-items: center; font-weight: 800; }
+header b { font-size: 15px; } header small { display: block; font-size: 11.5px; color: rgba(255,255,255,.6); font-weight: 500; }
+.rooms { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.rooms button { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-weight: 650; font-size: 13px; cursor: pointer; }
+.rooms button[aria-pressed="true"] { background: #fff; color: #002941; border-color: #fff; }
+main { position: relative; min-height: 0; }
+#view { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+#view:active { cursor: grabbing; }
+.plan { position: absolute; left: 14px; bottom: 14px; width: min(320px, 46vw); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; box-shadow: 0 8px 24px -12px rgba(0,0,0,.4); }
+.plan svg { width: 100%; height: auto; display: block; -webkit-user-select: none; user-select: none; }
+.plan g[data-r] { cursor: pointer; } .plan g[data-r]:focus { outline: none; }
+.plan rect.rm { fill: var(--room); stroke: var(--room-line); }
+.plan g.cur rect.rm { fill: var(--cur); }
+.plan text { fill: var(--ink); font-weight: 700; pointer-events: none; }
+.tag { position: absolute; right: 14px; bottom: 14px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 8px; }
+.load { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(0,41,65,.85); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; display: none; }
+.load.on { display: block; }
+.hint { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: rgba(0,0,0,.5); color: #fff; font-size: 12.5px; padding: 6px 12px; border-radius: 999px; pointer-events: none; transition: opacity .6s; }
+@media (max-width: 680px) { header { padding: 8px 12px; } .rooms { margin-left: 0; width: 100%; overflow-x: auto; flex-wrap: nowrap; } .rooms button { flex: none; } .plan { width: 44vw; padding: 6px; } }
+</style>
+</head>
+<body>
+<header><span class="mark">i</span><div><b id="title">Vorschau</b><small>Testwohnung aus dem Assistenten</small></div><nav class="rooms" id="rooms" aria-label="Räume"></nav></header>
+<main>
+  <div id="view" aria-label="360-Grad-Ansicht, zum Umsehen ziehen"></div>
+  <div class="hint" id="hint">Ziehen zum Umsehen · Mausrad zoomt</div>
+  <div class="load" id="load">Lädt …</div>
+  <div class="plan" id="plan"></div>
+  <div class="tag">Visualisierung – Möblierung beispielhaft</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+'use strict';
+const q = new URLSearchParams(location.search), TYP = (q.get('typ') || 'T1').replace(/[^A-Za-z0-9_]/g, '');
+const NAMES = { wohnen: 'Wohnen', schlafen: 'Schlafen', kind: 'Kinderzimmer', bad: 'Bad', kueche: 'Küche', flur: 'Flur', balkon: 'Balkon', abstell: 'Abstellraum', diele: 'Diele', wc: 'WC', arbeit: 'Arbeiten' };
+const small = Math.min(screen.width, screen.height) < 820;
+const V = q.get('v') || '1';
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio)); view.appendChild(renderer.domElement);
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(75, 1, 0.1, 100);
+const geo = new THREE.SphereGeometry(50, 64, 40); geo.scale(-1, 1, 1);
+const mat = new THREE.MeshBasicMaterial({ color: 0x222222 }); const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
+let lon = 0, lat = 0, fov = 75, drag = null, cur = null, plan = null, cams = {};
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+function load(rid) {
+  cur = rid; document.getElementById('load').classList.add('on');
+  document.querySelectorAll('#rooms button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === rid)));
+  document.querySelectorAll('.plan g[data-r]').forEach(g => g.classList.toggle('cur', g.dataset.r === rid));
+  loader.load(`innen/${TYP}/${small ? 'm/' : ''}${rid}.webp?v=${V}`, tx => {
+    if (cur !== rid) return; tx.encoding = THREE.sRGBEncoding; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (mat.map) mat.map.dispose(); mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true; document.getElementById('load').classList.remove('on');
+  }, undefined, () => { document.getElementById('load').textContent = 'Bild nicht gefunden'; });
+}
+view.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, lon, lat }; view.setPointerCapture(e.pointerId); document.getElementById('hint').style.opacity = 0; });
+view.addEventListener('pointermove', e => { if (!drag) return; const k = fov / view.clientHeight; lon = drag.lon - (e.clientX - drag.x) * k; lat = Math.max(-85, Math.min(85, drag.lat + (e.clientY - drag.y) * k)); });
+view.addEventListener('pointerup', () => { drag = null; });
+view.addEventListener('wheel', e => { e.preventDefault(); fov = Math.max(35, Math.min(95, fov + e.deltaY * 0.04)); camera.fov = fov; camera.updateProjectionMatrix(); }, { passive: false });
+(function loop() { requestAnimationFrame(loop); const phi = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon); camera.lookAt(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)); renderer.render(scene, camera); })();
+function drawPlan(sp) {
+  const rects = sp.rooms.flatMap(r => [r.rect].concat(r.parts || [])).concat(sp.balcony ? [sp.balcony].concat(sp.balcony_parts || []) : []);
+  const x0 = Math.min(...rects.map(r => r[0])) - .3, x1 = Math.max(...rects.map(r => r[2])) + .3, y0 = Math.min(...rects.map(r => r[1])) - .3, y1 = Math.max(...rects.map(r => r[3])) + .3;
+  const Y = y => y1 - y + y0; let s = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Grundriss">`;
+  const g = (id, rs, label) => { const big = rs[0]; return `<g data-r="${id}" ${cams[id] ? 'tabindex="0" role="button"' : ''}>${rs.map(([a, b, c, d]) => `<rect class="rm" x="${a}" y="${Y(d)}" width="${c - a}" height="${d - b}" stroke-width=".05"/>`).join('')}<text x="${(big[0] + big[2]) / 2}" y="${Y((big[1] + big[3]) / 2)}" font-size=".38" text-anchor="middle">${label}</text></g>`; };
+  if (sp.balcony) s += g('balkon', [sp.balcony].concat(sp.balcony_parts || []), 'Balkon');
+  sp.rooms.forEach(r => { s += g(r.id, [r.rect].concat(r.parts || []), NAMES[r.type] || r.name); });
+  s += '</svg>'; document.getElementById('plan').innerHTML = s;
+  document.querySelectorAll('.plan g[data-r]').forEach(el => { if (cams[el.dataset.r]) { el.addEventListener('click', () => load(el.dataset.r)); el.addEventListener('keydown', e => { if (e.key === 'Enter') load(el.dataset.r); }); el.addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefault(); }); } });
+}
+fetch(`innen/${TYP}/plan.json?v=${V}`).then(r => r.json()).then(sp => {
+  plan = sp; cams = sp.kameras || {};
+  document.getElementById('title').textContent = 'Vorschau ' + (sp.titel || TYP);
+  const order = ['flur', 'wohnen', 'kueche', 'schlafen', 'kind', 'bad', 'balkon'];
+  const ids = Object.keys(cams).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+  document.getElementById('rooms').innerHTML = ids.map(id => { const r = sp.rooms.find(x => x.id === id); return `<button type="button" data-r="${id}">${id === 'balkon' ? 'Balkon' : (NAMES[r && r.type] || id)}</button>`; }).join('');
+  document.querySelectorAll('#rooms button').forEach(b => b.addEventListener('click', () => load(b.dataset.r)));
+  drawPlan(sp); load(ids.includes('wohnen') ? 'wohnen' : ids[0]);
+}).catch(() => { document.getElementById('load').textContent = 'Vorschau nicht gefunden'; document.getElementById('load').classList.add('on'); });
+})();
+</script>
+</body>
+</html>
