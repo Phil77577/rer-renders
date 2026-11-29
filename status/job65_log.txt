@@ -3,3 +3,4 @@
 22:04:03 B: Tuer matt anthrazit (2 Materialien), gespeichert
 22:25:29 B flur fertig (1250 s, Belichtung +0.53)
 22:25:45 C: Tuer matt anthrazit (2 Materialien), gespeichert
+22:48:55 C flur fertig (1341 s, Belichtung -0.01)
