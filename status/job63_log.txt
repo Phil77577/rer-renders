@@ -2,3 +2,4 @@
 18:06:05 Kameras {"schlafen": [6.36, 8.5, 1.5], "abstell": [2.9, 6.39, 1.5], "wohnen": [5.88, 5.29, 1.5], "kind": [0.8, 3.3, 1.5], "bad": [3.32, 2.2, 1.5], "kueche": [7.87, 1.33, 1.5], "flur": [0.85, 5.27, 1.5], "balkon": [10.51, 2.38, 1.5]}
 18:07:09 Draufsicht fertig
 18:11:10 T1 balkon fertig (190 s)
+18:11:11 ALLE FERTIG
