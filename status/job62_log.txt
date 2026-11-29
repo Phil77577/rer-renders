@@ -4,3 +4,4 @@
 17:13:53 T1 wohnen fertig (374 s)
 17:19:29 T1 kueche fertig (305 s)
 17:25:27 T1 schlafen fertig (333 s)
+17:32:18 T1 kind fertig (385 s)
