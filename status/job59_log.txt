@@ -3,3 +3,4 @@
 14:02:49 Kontrolle bad (44 s)
 14:03:46 Kontrolle kueche (38 s)
 14:09:20 T1 schlafen fertig (311 s, Belichtung -0.08)
+14:15:37 T1 wohnen fertig (341 s, Belichtung -0.10)
