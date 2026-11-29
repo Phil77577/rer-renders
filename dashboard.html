@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<script>try { const t = JSON.parse(localStorage.getItem('immone-theme')); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem('immone-theme')); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+let VERG = 'grau'; try { const v = localStorage.getItem('immone-verg'); if (v === 'rot' || v === 'grau') VERG = v; } catch (e) {} document.documentElement.dataset.verg = VERG;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Immone Portal – Dashboard</title>
@@ -123,14 +124,19 @@ a { color: inherit; }
 .stack { display: flex; gap: 2px; height: 10px; }
 .stack span { display: block; height: 100%; min-width: 3px; }
 .stack span:first-child { border-radius: 4px 0 0 4px; } .stack span:last-child { border-radius: 0 4px 4px 0; } .stack span:only-child { border-radius: 4px; }
-.s-frei { background: var(--c-frei); } .s-reserviert { background: var(--c-reserviert); } .s-vergeben { background: var(--c-vergeben); }
+/* Status „vermietet/verkauft“: Rot oder Grau (umschaltbar unter Einstellungen) */
+:root { --sv: var(--vergeben); --sc: var(--c-vergeben); --st: var(--t-vergeben); }
+:root[data-verg="grau"] { --sv: #56636C; --sc: #97A1A8; --st: rgba(120,132,140,.15); }
+:root[data-verg="grau"][data-theme="dark"] { --sv: #BAC2C8; --sc: #6E787F; --st: rgba(170,180,188,.16); }
+@media (prefers-color-scheme: dark) { :root[data-verg="grau"]:not([data-theme="light"]) { --sv: #BAC2C8; --sc: #6E787F; --st: rgba(170,180,188,.16); } }
+.s-frei { background: var(--c-frei); } .s-reserviert { background: var(--c-reserviert); } .s-vergeben { background: var(--sc); }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .legend b { color: var(--ink); }
 .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
 .tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.tag.st-frei { background: var(--t-frei); color: var(--frei); } .tag.st-reserviert { background: var(--t-reserviert); color: var(--reserviert); } .tag.st-vergeben { background: var(--t-vergeben); color: var(--vergeben); }
+.tag.st-frei { background: var(--t-frei); color: var(--frei); } .tag.st-reserviert { background: var(--t-reserviert); color: var(--reserviert); } .tag.st-vergeben { background: var(--st); color: var(--sv); }
 .tag.plain { background: var(--surface-2); color: var(--ink-2); } .tag.plain::before { display: none; }
 .tag.live { background: var(--hl-soft); color: var(--gold-ink); }
 
@@ -182,7 +188,7 @@ a { color: inherit; }
 .cells { display: grid; gap: 5px; }
 .cell { border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 7px; padding: 6px 7px; text-align: left; background: var(--surface); min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .cell b { font-size: 12.5px; } .cell small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cell.st-frei { border-left-color: var(--c-frei); background: var(--t-frei); } .cell.st-reserviert { border-left-color: var(--c-reserviert); background: var(--t-reserviert); } .cell.st-vergeben { border-left-color: var(--c-vergeben); background: var(--t-vergeben); }
+.cell.st-frei { border-left-color: var(--c-frei); background: var(--t-frei); } .cell.st-reserviert { border-left-color: var(--c-reserviert); background: var(--t-reserviert); } .cell.st-vergeben { border-left-color: var(--sc); background: var(--st); }
 .cell:hover, .cell.sel { outline: 2px solid var(--gold); outline-offset: 1px; }
 .cell.dim { opacity: .28; }
 
@@ -224,7 +230,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .seg button[aria-pressed="true"] { border-width: 2px; }
 .seg button[aria-pressed="true"].st-frei { border-color: var(--c-frei); background: var(--t-frei); }
 .seg button[aria-pressed="true"].st-reserviert { border-color: var(--c-reserviert); background: var(--t-reserviert); }
-.seg button[aria-pressed="true"].st-vergeben { border-color: var(--c-vergeben); background: var(--t-vergeben); }
+.seg button[aria-pressed="true"].st-vergeben { border-color: var(--sc); background: var(--st); }
 .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .fld { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .fld .inp { color: var(--ink); font-weight: 500; width: 100%; min-width: 0; }
@@ -921,8 +927,9 @@ function pageAdmin() {
       <div class="tw"><table><thead><tr><th>Name</th><th>Rolle</th><th>Objekte</th><th>Zuletzt aktiv</th></tr></thead><tbody>${users.map(u => `<tr style="cursor:default"><td><b>${u[0]}</b></td><td><span class="tag plain">${u[1]}</span></td><td>${u[2]}</td><td class="sub">${u[3]}</td></tr>`).join('')}</tbody></table></div>
       <p class="note-hint">Rollen: Administrator (alles), Vermietung/Vertrieb (Status, Preise, Anfragen der eigenen Objekte), Nur lesen (Kennzahlen).</p></section>
     <section class="card"><h2>Erscheinungsbild</h2><p class="sub">Der Navigator übernimmt Logo und Farben des Unternehmens.</p>
-      <div class="swatches"><span class="sw"><i style="background:var(--navy)"></i>Hauptfarbe</span><span class="sw"><i style="background:var(--coral)"></i>Koralle</span><span class="sw"><i style="background:var(--hellblau)"></i>Hellblau</span><span class="sw"><i style="background:var(--bar)"></i>Diagramme</span><span class="sw"><i style="background:var(--paper)"></i>Hintergrund</span><span class="sw"><i style="background:#2BB673"></i>Frei</span><span class="sw"><i style="background:#F0952E"></i>Reserviert</span><span class="sw"><i style="background:var(--c-vergeben)"></i>Vergeben</span></div>
-      <h2 style="margin-top:22px">Farbcodes</h2><div class="tw" style="margin-top:8px"><table><thead><tr><th>Farbe</th><th>Code</th><th>Einsatz</th></tr></thead><tbody>${[["#002941","Marine: Seitenleiste und Knöpfe (hell)"],["#CCDCEF","Hellblau: Blauton, im Dunkelmodus Hauptakzent"],["#FF6574","Koralle: Akzent (Logo, Zähler, aktive Seite)"],["#7FA6B8","Nordblau: Diagramme (hell)"],["#2F6280","Tiefblau: Links (hell)"],["#F5F3EE","Hintergrund hell"],["#FFFFFF","Karten hell"],["#1F3443","Schrift hell"],["#222526","Graphit: Hintergrund dunkel"],["#2B2E30","Karten dunkel"],["#1A1C1D","Seitenleiste dunkel"],["#EEF1F4","Schrift dunkel"],["#B3261E","Vergeben (hell), dunkler als Koralle"],["#C8302A","Vergeben (dunkel)"]].map(([c, u]) => `<tr style="cursor:default"><td><i style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${c};border:1px solid var(--line);vertical-align:middle"></i></td><td><b>${c}</b></td><td class="sub">${u}</td></tr>`).join("")}</tbody></table></div>
+      <div class="swatches"><span class="sw"><i style="background:var(--navy)"></i>Hauptfarbe</span><span class="sw"><i style="background:var(--coral)"></i>Koralle</span><span class="sw"><i style="background:var(--hellblau)"></i>Hellblau</span><span class="sw"><i style="background:var(--bar)"></i>Diagramme</span><span class="sw"><i style="background:var(--paper)"></i>Hintergrund</span><span class="sw"><i style="background:#2BB673"></i>Frei</span><span class="sw"><i style="background:#F0952E"></i>Reserviert</span><span class="sw"><i style="background:var(--sc)"></i>Vergeben</span></div>
+      <h2 style="margin-top:22px">Farbe für „vermietet / verkauft“</h2><p class="sub">Rot fällt stärker auf, Grau tritt zurück und lenkt den Blick auf die freien Wohnungen.</p><div class="chips" style="margin-top:8px;display:flex;gap:8px"><button class="chip" data-verg="rot" aria-pressed="${VERG === 'rot'}">Rot</button><button class="chip" data-verg="grau" aria-pressed="${VERG === 'grau'}">Grau</button></div>
+      <h2 style="margin-top:22px">Farbcodes</h2><div class="tw" style="margin-top:8px"><table><thead><tr><th>Farbe</th><th>Code</th><th>Einsatz</th></tr></thead><tbody>${[["#002941","Marine: Seitenleiste und Knöpfe (hell)"],["#CCDCEF","Hellblau: Blauton, im Dunkelmodus Hauptakzent"],["#FF6574","Koralle: Akzent (Logo, Zähler, aktive Seite)"],["#7FA6B8","Nordblau: Diagramme (hell)"],["#2F6280","Tiefblau: Links (hell)"],["#F5F3EE","Hintergrund hell"],["#FFFFFF","Karten hell"],["#1F3443","Schrift hell"],["#222526","Graphit: Hintergrund dunkel"],["#2B2E30","Karten dunkel"],["#1A1C1D","Seitenleiste dunkel"],["#EEF1F4","Schrift dunkel"],["#B3261E","Vergeben rot (hell), dunkler als Koralle"],["#C8302A","Vergeben rot (dunkel)"],["#97A1A8","Vergeben grau (hell)"],["#6E787F","Vergeben grau (dunkel)"]].map(([c, u]) => `<tr style="cursor:default"><td><i style="display:inline-block;width:18px;height:18px;border-radius:5px;background:${c};border:1px solid var(--line);vertical-align:middle"></i></td><td><b>${c}</b></td><td class="sub">${u}</td></tr>`).join("")}</tbody></table></div>
       <h2 style="margin-top:22px">Auf der eigenen Website einbinden</h2><p class="sub">Diesen Code auf der Objektseite einfügen, fertig.</p><pre class="code">${esc(embed)}</pre>
       <div class="acts" style="margin-top:10px"><button class="btn" data-copy="embed">${ico('copy')}Code kopieren</button></div></section>
   </div>
@@ -1053,6 +1060,8 @@ document.addEventListener('change', e => {
 let nt; document.addEventListener('input', e => { if (e.target.matches('[data-note]') && OPEN) { const k = OPEN, v = e.target.value; clearTimeout(nt); nt = setTimeout(() => { D.notes[k] = v; saveD(); }, 400); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && OPEN) closeUnit(); });
 function copy(txt, msg) { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(msg), () => { prompt('Kopieren:', txt); }); }
+// Farbe „vermietet/verkauft“ umschalten
+document.addEventListener('click', e => { const b = e.target.closest('[data-verg]'); if (!b) return; VERG = b.dataset.verg; document.documentElement.dataset.verg = VERG; try { localStorage.setItem('immone-verg', VERG); } catch (x) {} document.querySelectorAll('[data-verg]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.verg === VERG))); });
 // Live: Änderungen aus dem Navigator (anderer Tab) sofort übernehmen
 window.addEventListener('storage', e => {
   if (e.key === K_EVENTS) { const before = EV.length; EV = store.get(K_EVENTS, []); const n = EV[EV.length - 1]; render(); if (OPEN) renderDrawer();
