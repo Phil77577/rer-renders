@@ -64,7 +64,7 @@ function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.wid
 addEventListener('resize', size); size();
 const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
 function load(rid) {
-  cur = rid; document.getElementById('load').classList.add('on');
+  cur = rid; const ld = document.getElementById('load'); ld.textContent = 'Lädt …'; ld.classList.add('on');
   document.querySelectorAll('#rooms button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === rid)));
   document.querySelectorAll('.plan g[data-r]').forEach(g => g.classList.toggle('cur', g.dataset.r === rid));
   loader.load(`innen/${TYP}/${small ? 'm/' : ''}${rid}.webp?v=${V}`, tx => {
