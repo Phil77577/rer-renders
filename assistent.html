@@ -90,13 +90,19 @@ label.f small { font-weight: 500; color: var(--muted); }
 
 /* Editor */
 .ed { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 14px; }
-.ed-main { display: grid; grid-template-rows: auto minmax(0,1fr); min-width: 0; padding: 0; overflow: hidden; }
+.ed-main { display: grid; grid-template-rows: auto auto auto minmax(0,1fr); min-width: 0; padding: 0; overflow: hidden; }
 .tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px; border-bottom: 1px solid var(--line); }
 .tools .t { height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-weight: 650; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .tools .t[aria-pressed="true"] { background: var(--pri); color: var(--pri-on); border-color: var(--pri); }
 .tools .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
 .tools .sel { width: auto; height: 34px; }
-.stage { position: relative; height: max(380px, calc(100vh - 290px)); background: var(--canvas); touch-action: none; }
+#rtype, #fxtype, .tools .sep { display: none; }
+.tools.sub2 { display: none; background: var(--surface-2); padding: 8px 10px; }
+.tools.sub2::before { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+#fxbar::before { content: 'Was setzen?'; } #rtbar::before { content: 'Raumtyp:'; }
+.ed-main.m-fixture #fxbar, .ed-main.m-room #rtbar { display: flex; }
+.tools.sub2 .t { height: 30px; }
+.stage { position: relative; height: max(380px, calc(100vh - 330px)); background: var(--canvas); touch-action: none; }
 .stage svg.cv { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
 .stage.t-select svg.cv { cursor: default; } .stage.t-pan svg.cv { cursor: grab; } .stage:not(.t-select):not(.t-pan) svg.cv { cursor: crosshair; }
 .hint { position: absolute; left: 12px; bottom: 12px; right: 12px; pointer-events: none; display: flex; justify-content: flex-start; }
@@ -577,6 +583,8 @@ function vPruefen() {
         <label class="sr" for="rtype">Raumtyp</label><select class="sel" id="rtype">${Object.entries(RT).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
         <label class="sr" for="fxtype">Ausstattung</label><select class="sel" id="fxtype">${Object.entries(FX).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>
       </div>
+      <div class="tools sub2" id="fxbar">${Object.entries(FX).map(([k, v]) => `<button class="t" type="button" data-fx="${k}" aria-pressed="${edState.fxtype === k}">${v[0]}</button>`).join('')}</div>
+      <div class="tools sub2" id="rtbar">${Object.entries(RT).map(([k, n]) => `<button class="t" type="button" data-rt="${k}" aria-pressed="${edState.rtype === k}">${n}</button>`).join('')}</div>
       <div class="stage" id="stage"><svg class="cv" id="cv" aria-label="Grundriss-Editor"></svg>
         <div class="scalebox" id="scalebox"><label for="scalem">Abstand in Metern</label><input class="inp" id="scalem" inputmode="decimal" placeholder="z. B. 8,40"><button class="btn pri" type="button" id="scaleok">Übernehmen</button><button class="btn" type="button" id="scalex">Abbrechen</button></div>
         <div class="zoom"><button type="button" id="zin" aria-label="Hineinzoomen">+</button><button type="button" id="zout" aria-label="Herauszoomen">−</button><button type="button" id="zfit" aria-label="Ganzen Plan zeigen">⤢</button></div>
@@ -600,6 +608,8 @@ function vPruefen() {
   $$('#tools [data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
   $('#rtype').value = edState.rtype; $('#rtype').addEventListener('change', e => { edState.rtype = e.target.value; setTool('room'); });
   $('#fxtype').value = edState.fxtype; $('#fxtype').addEventListener('change', e => { edState.fxtype = e.target.value; setTool('fixture'); });
+  $$('#fxbar [data-fx]').forEach(b => b.addEventListener('click', () => { edState.fxtype = b.dataset.fx; $$('#fxbar [data-fx]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); setTool('fixture'); }));
+  $$('#rtbar [data-rt]').forEach(b => b.addEventListener('click', () => { edState.rtype = b.dataset.rt; $$('#rtbar [data-rt]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); setTool('room'); }));
   if ($('#demoRec')) $('#demoRec').addEventListener('click', () => { demoRecognize(p); edState.vb = null; edState.tool = 'select'; render(); toast('Beispiel-Erkennung eingefügt – bitte prüfen'); });
   $('#confirm').addEventListener('click', () => {
     const v = validate(p);
@@ -664,6 +674,7 @@ function setTool(t, silent) {
   edState.tool = t; edState.drag = null;
   $$('#tools [data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
   const st = $('#stage'); if (st) st.className = 'stage t-' + t;
+  const em = document.querySelector('.ed-main'); if (em) em.className = 'card ed-main m-' + t;
   if ($('#hint')) $('#hint').textContent = (p && !p.ppm && t === 'scale' ? 'Zuerst den Maßstab festlegen: ' : '') + HINTS[t];
   draw();
 }
