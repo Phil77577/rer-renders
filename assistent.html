@@ -127,6 +127,7 @@ label.f small { font-weight: 500; color: var(--muted); }
 .cv { --room: rgba(47,98,128,.15); --room-line: #2F6280; --pl-ink: #002941; --pl-ink2: #34505F; --pl-bg: #fff; }
 .cv .rm rect { fill: var(--room); stroke: var(--room-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .cv .rm.sel rect { stroke: var(--sel); stroke-width: 3; }
+.cv .rm rect.pt { stroke-dasharray: 6 4; }
 .cv .lbl { fill: var(--pl-ink); font-weight: 750; paint-order: stroke; stroke: var(--pl-bg); stroke-width: 4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .cv .lbl .a { font-weight: 600; fill: var(--pl-ink2); }
 .cv .bal rect { fill: none; stroke: var(--room-line); stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
@@ -417,38 +418,66 @@ function planState(p) {
 }
 
 // ---------- Geometrie ----------
+// Ein Raum besteht aus einem Hauptrechteck r und optional Erweiterungen (parts) – ohne Wand dazwischen
+const RECTS = rm => [rm.r].concat(rm.parts || []);
+const rectOf = (rm, pi) => (pi != null && pi >= 0 && rm.parts && rm.parts[pi]) ? rm.parts[pi] : rm.r;
 const rw = r => r.r[2] - r.r[0], rh = r => r.r[3] - r.r[1];
-const m2 = (p, r) => (rw(r) / p.ppm) * (rh(r) / p.ppm);
-function roomAt(sp, x, y) { return sp.rooms.find(r => x >= r.r[0] && x <= r.r[2] && y >= r.r[1] && y <= r.r[3]); }
-// Wand zwischen zwei Räumen: liefert {sa, sb, axis, lo, hi, pos}
-function sharedWall(p, a, b) {
-  const tol = 0.35 * p.ppm, res = [];
-  const ox0 = Math.max(a.r[0], b.r[0]), ox1 = Math.min(a.r[2], b.r[2]), oy0 = Math.max(a.r[1], b.r[1]), oy1 = Math.min(a.r[3], b.r[3]);
+const ra = q => (q[2] - q[0]) * (q[3] - q[1]);
+const m2 = (p, r) => RECTS(r).reduce((s, q) => s + ra(q), 0) / (p.ppm * p.ppm);
+const inR = (q, x, y) => x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3];
+function roomAt(sp, x, y) { return sp.rooms.find(r => RECTS(r).some(q => inR(q, x, y))); }
+// Wand zwischen zwei Rechtecken: {sa, sb, axis, lo, hi, pos}
+function wallsRR(p, a, b, tol) {
+  const res = [];
+  const ox0 = Math.max(a[0], b[0]), ox1 = Math.min(a[2], b[2]), oy0 = Math.max(a[1], b[1]), oy1 = Math.min(a[3], b[3]);
   if (ox1 - ox0 > 0.3 * p.ppm) {
-    if (Math.abs(b.r[1] - a.r[3]) < tol) res.push({ sa: 'S', sb: 'N', axis: 'x', lo: ox0, hi: ox1, pos: (a.r[3] + b.r[1]) / 2 });
-    if (Math.abs(a.r[1] - b.r[3]) < tol) res.push({ sa: 'N', sb: 'S', axis: 'x', lo: ox0, hi: ox1, pos: (a.r[1] + b.r[3]) / 2 });
+    if (Math.abs(b[1] - a[3]) < tol) res.push({ sa: 'S', sb: 'N', axis: 'x', lo: ox0, hi: ox1, pos: (a[3] + b[1]) / 2 });
+    if (Math.abs(a[1] - b[3]) < tol) res.push({ sa: 'N', sb: 'S', axis: 'x', lo: ox0, hi: ox1, pos: (a[1] + b[3]) / 2 });
   }
   if (oy1 - oy0 > 0.3 * p.ppm) {
-    if (Math.abs(b.r[0] - a.r[2]) < tol) res.push({ sa: 'E', sb: 'W', axis: 'y', lo: oy0, hi: oy1, pos: (a.r[2] + b.r[0]) / 2 });
-    if (Math.abs(a.r[0] - b.r[2]) < tol) res.push({ sa: 'W', sb: 'E', axis: 'y', lo: oy0, hi: oy1, pos: (a.r[0] + b.r[2]) / 2 });
+    if (Math.abs(b[0] - a[2]) < tol) res.push({ sa: 'E', sb: 'W', axis: 'y', lo: oy0, hi: oy1, pos: (a[2] + b[0]) / 2 });
+    if (Math.abs(a[0] - b[2]) < tol) res.push({ sa: 'W', sb: 'E', axis: 'y', lo: oy0, hi: oy1, pos: (a[0] + b[2]) / 2 });
   }
   return res;
 }
+function sharedWall(p, a, b) {
+  const out = [];
+  RECTS(a).forEach((qa, ia) => RECTS(b).forEach((qb, ib) => wallsRR(p, qa, qb, 0.5 * p.ppm).forEach(w => out.push(Object.assign(w, { ia: ia - 1, ib: ib - 1 })))));
+  return out;
+}
+function doorWall(p, d, a, b) {
+  const ws = sharedWall(p, a, b); if (!ws.length) return null;
+  let best = null;
+  ws.forEach(w => { const inside = d.c >= w.lo - 1 && d.c <= w.hi + 1; const sc = (d.axis && d.axis !== w.axis ? 1e6 : 0) + (inside ? 0 : 1e5) + (d.pos != null ? Math.abs(w.pos - d.pos) : 0); if (!best || sc < best.sc) best = { w, sc }; });
+  return best.w;
+}
 // In Bildkoordinaten ist "oben" Norden → N = kleine y
-function edgeOf(r, side) { return side === 'N' ? r.r[1] : side === 'S' ? r.r[3] : side === 'W' ? r.r[0] : r.r[2]; }
-function isOuter(p, r, side) {
-  return !p.spec.rooms.some(o => o !== r && sharedWall(p, r, o).some(w => w.sa === side));
+function edgeOfR(q, side) { return side === 'N' ? q[1] : side === 'S' ? q[3] : side === 'W' ? q[0] : q[2]; }
+// Liegt hinter dieser Kante (an Stelle "along") ein anderer Raum oder ein Teil desselben Raums?
+function across(p, room, q, side, along) {
+  const e = edgeOfR(q, side), horiz = side === 'N' || side === 'S', dir = (side === 'S' || side === 'E') ? 1 : -1;
+  for (const o of p.spec.rooms) for (const oq of RECTS(o)) {
+    if (oq === q) continue;
+    const inAlong = horiz ? (along > oq[0] && along < oq[2]) : (along > oq[1] && along < oq[3]);
+    if (!inAlong) continue;
+    const near = edgeOfR(oq, { N: 'S', S: 'N', E: 'W', W: 'E' }[side]);
+    const gap = (near - e) * dir;
+    if (o === room ? Math.abs(gap) < 0.04 * p.ppm : (gap > -0.04 * p.ppm && gap < 0.5 * p.ppm)) return o === room ? 'self' : 'other';
+  }
+  return null;
 }
 function nearestEdge(p, x, y, outerOnly) {
-  let best = null; const tol = 0.45 * p.ppm;
-  for (const r of p.spec.rooms) for (const sd of 'NESW') {
-    const horiz = sd === 'N' || sd === 'S'; const e = edgeOf(r, sd);
+  let best = null; const tol = 0.6 * p.ppm;
+  for (const r of p.spec.rooms) RECTS(r).forEach((q, i) => { for (const sd of 'NESW') {
+    const horiz = sd === 'N' || sd === 'S'; const e = edgeOfR(q, sd);
     const d = horiz ? Math.abs(y - e) : Math.abs(x - e);
-    const inside = horiz ? (x > r.r[0] && x < r.r[2]) : (y > r.r[1] && y < r.r[3]);
+    const inside = horiz ? (x > q[0] && x < q[2]) : (y > q[1] && y < q[3]);
     if (!inside || d > tol) continue;
-    if (outerOnly && !isOuter(p, r, sd)) continue;
-    if (!best || d < best.d) best = { r, sd, d, c: horiz ? x : y };
-  }
+    const ac = across(p, r, q, sd, horiz ? x : y);
+    if (ac === 'self') continue;
+    if (outerOnly && ac === 'other') continue;
+    if (!best || d < best.d) best = { r, pi: i - 1, sd, d, c: horiz ? x : y };
+  } });
   return best;
 }
 
@@ -459,7 +488,7 @@ function validate(p) {
   if (!sp.rooms.length) { out.push({ lvl: 'err', msg: 'Noch keine Räume eingezeichnet.' }); return out; }
   for (let i = 0; i < sp.rooms.length; i++) for (let j = i + 1; j < sp.rooms.length; j++) {
     const a = sp.rooms[i], b = sp.rooms[j], m = 0.02 * p.ppm;
-    if (a.r[0] + m < b.r[2] && b.r[0] + m < a.r[2] && a.r[1] + m < b.r[3] && b.r[1] + m < a.r[3]) out.push({ lvl: 'err', msg: `${a.name} und ${b.name} überlappen.`, sel: a.id });
+    if (RECTS(a).some(qa => RECTS(b).some(qb => qa[0] + m < qb[2] && qb[0] + m < qa[2] && qa[1] + m < qb[3] && qb[1] + m < qa[3]))) out.push({ lvl: 'err', msg: `${a.name} und ${b.name} überlappen.`, sel: a.id });
   }
   for (const d of sp.doors) {
     const a = sp.rooms.find(r => r.id === d.a), b = sp.rooms.find(r => r.id === d.b);
@@ -492,7 +521,7 @@ function wohnflaeche(p) {
 // ---------- Export im Generator-Format ----------
 function exportSpec(p) {
   const sp = p.spec, k = 1 / p.ppm;
-  const xs = sp.rooms.flatMap(r => [r.r[0], r.r[2]]), ys = sp.rooms.flatMap(r => [r.r[1], r.r[3]]);
+  const xs = sp.rooms.flatMap(r => RECTS(r).flatMap(q => [q[0], q[2]])), ys = sp.rooms.flatMap(r => RECTS(r).flatMap(q => [q[1], q[3]]));
   const ox = Math.min(...xs), oy = Math.max(...ys);
   const X = x => r2((x - ox) * k), Y = y => r2((oy - y) * k);
   const cnt = {}, ids = {};
@@ -502,10 +531,10 @@ function exportSpec(p) {
   const along = (side, c) => (side === 'N' || side === 'S') ? X(c) : Y(c);
   const out = {
     name: p.name,
-    rooms: sp.rooms.map(r => Object.assign({ id: ids[r.id], type: r.type, rect: [X(r.r[0]), Y(r.r[3]), X(r.r[2]), Y(r.r[1])], name: r.name }, r.plan ? { flaeche_plan: r.plan } : {})),
-    doors: sp.doors.map(d => { const a = sp.rooms.find(r => r.id === d.a), b = sp.rooms.find(r => r.id === d.b); const w = sharedWall(p, a, b)[0]; return { a: ids[d.a], b: ids[d.b], side: [w.sa, w.sb], c: w.axis === 'x' ? X(d.c) : Y(d.c), w: d.w }; }),
-    entry: sp.entry ? { room: ids[sp.entry.room], side: sp.entry.side, c: along(sp.entry.side, sp.entry.c) } : null,
-    windows: sp.windows.map(w => ({ room: ids[w.room], side: w.side, c: along(w.side, w.c), w: w.w, sill: w.sill, top: w.top })),
+    rooms: sp.rooms.map(r => Object.assign({ id: ids[r.id], type: r.type, rect: [X(r.r[0]), Y(r.r[3]), X(r.r[2]), Y(r.r[1])], name: r.name }, r.parts && r.parts.length ? { parts: r.parts.map(q => [X(q[0]), Y(q[3]), X(q[2]), Y(q[1])]) } : {}, r.plan ? { flaeche_plan: r.plan } : {})),
+    doors: sp.doors.map(d => { const a = sp.rooms.find(r => r.id === d.a), b = sp.rooms.find(r => r.id === d.b); const w = doorWall(p, d, a, b); return Object.assign({ a: ids[d.a], b: ids[d.b], side: [w.sa, w.sb], c: w.axis === 'x' ? X(d.c) : Y(d.c), w: d.w }, (w.ia >= 0 || w.ib >= 0) ? { part: [w.ia, w.ib] } : {}); }),
+    entry: sp.entry ? Object.assign({ room: ids[sp.entry.room], side: sp.entry.side, c: along(sp.entry.side, sp.entry.c) }, sp.entry.pi >= 0 ? { part: sp.entry.pi } : {}) : null,
+    windows: sp.windows.map(w => Object.assign({ room: ids[w.room], side: w.side, c: along(w.side, w.c), w: w.w, sill: w.sill, top: w.top }, w.pi >= 0 ? { part: w.pi } : {})),
     fixtures: sp.fixtures.map(f => { const r = roomAt(sp, f.x, f.y); return { type: f.type, room: r ? ids[r.id] : null, x: X(f.x), y: Y(f.y), rot: f.rot }; }),
     etage: 0, anzahl: p.count, etagen: p.etagen
   };
@@ -515,12 +544,13 @@ function exportSpec(p) {
 
 // ---------- 3 Prüfen (Editor) ----------
 const edState = { tool: 'select', vb: null, sel: null, drag: null, rtype: 'wohnen', fxtype: 'wc', scaleTmp: null, cleanup: null };
-const TOOLS = [['select', 'Auswählen'], ['pan', 'Verschieben'], ['scale', 'Maßstab'], ['room', 'Raum'], ['door', 'Tür'], ['window', 'Fenster'], ['entry', 'Eingang'], ['fixture', 'Ausstattung'], ['balcony', 'Balkon']];
+const TOOLS = [['select', 'Auswählen'], ['pan', 'Verschieben'], ['scale', 'Maßstab'], ['room', 'Raum'], ['part', 'Erweitern'], ['door', 'Tür'], ['window', 'Fenster'], ['entry', 'Eingang'], ['fixture', 'Ausstattung'], ['balcony', 'Balkon']];
 const HINTS = {
-  select: 'Element anklicken zum Bearbeiten · Räume lassen sich ziehen · Entf löscht',
+  select: 'Element anklicken zum Bearbeiten · Räume, Fenster, Türen und Ausstattung lassen sich ziehen · Entf löscht',
   pan: 'Ziehen verschiebt den Plan · Mausrad zoomt',
   scale: 'Zwei Punkte mit bekanntem Abstand anklicken (z. B. eine Maßkette), dann Länge eingeben',
   room: 'Raum als Rechteck aufziehen – Kanten rasten an Nachbarräumen ein (Wand 12 cm)',
+  part: 'Raum anklicken (Auswählen), dann die Ecke/Nische als Rechteck direkt daneben aufziehen – wird Teil desselben Raums, ohne Wand',
   door: 'Auf die Wand zwischen zwei Räumen klicken',
   window: 'Auf eine Außenwand klicken',
   entry: 'Auf die Außenwand klicken, an der die Wohnungstür liegt',
@@ -653,7 +683,7 @@ function pxPerScreen() { const sv = $('#cv'); const m = sv && sv.getScreenCTM();
 function snapRect(p, r, ignore) {
   const th = 10 * pxPerScreen(), gap = WALL * p.ppm, out = r.slice();
   const xs = [], ys = [];
-  p.spec.rooms.forEach(o => { if (o === ignore) return; xs.push(o.r[0], o.r[2], o.r[0] - gap, o.r[2] + gap); ys.push(o.r[1], o.r[3], o.r[1] - gap, o.r[3] + gap); });
+  p.spec.rooms.forEach(o => { if (o === ignore) return; RECTS(o).forEach(q => { xs.push(q[0], q[2], q[0] - gap, q[2] + gap); ys.push(q[1], q[3], q[1] - gap, q[3] + gap); }); });
   const sn = (v, arr) => { let b = v, d = th; arr.forEach(a => { if (Math.abs(a - v) < d) { d = Math.abs(a - v); b = a; } }); return b; };
   out[0] = sn(r[0], xs); out[2] = sn(r[2], xs); out[1] = sn(r[1], ys); out[3] = sn(r[3], ys);
   return out;
@@ -669,7 +699,7 @@ function setupCanvas(p) {
       else { edState.scaleTmp.b = [x, y]; $('#scalebox').classList.add('on'); $('#scalem').value = ''; setTimeout(() => $('#scalem').focus(), 30); }
       draw(); return;
     }
-    if (t === 'room' || t === 'balcony') { edState.drag = { kind: 'new', x0: x, y0: y, x1: x, y1: y }; sv.setPointerCapture(e.pointerId); draw(); return; }
+    if (t === 'room' || t === 'balcony' || t === 'part') { edState.drag = { kind: 'new', x0: x, y0: y, x1: x, y1: y }; sv.setPointerCapture(e.pointerId); draw(); return; }
     if (t === 'door') {
       let best = null;
       for (let i = 0; i < sp.rooms.length; i++) for (let j = 0; j < sp.rooms.length; j++) {
@@ -677,20 +707,20 @@ function setupCanvas(p) {
         for (const w of sharedWall(p, a, b)) {
           const along = w.axis === 'x' ? x : y, perp = w.axis === 'x' ? y : x;
           if (along < w.lo || along > w.hi) continue; const d = Math.abs(perp - w.pos);
-          if (d < 0.4 * p.ppm && (!best || d < best.d)) best = { d, a, b, w, along };
+          if (d < 0.5 * p.ppm && (!best || d < best.d)) best = { d, a, b, w, along };
         }
       }
-      if (!best) { toast('Hier ist keine Wand zwischen zwei Räumen'); return; }
+      if (!best) { toast('Hier grenzen keine zwei Räume an eine Wand – liegt die Tür in einer Nische, die Nische mit „Erweitern“ zum Raum dazunehmen'); return; }
       const wd = Math.min(doorW(best.a.type), doorW(best.b.type));
       const hw = wd / 2 * p.ppm, c = Math.min(Math.max(best.along, best.w.lo + hw + 0.05 * p.ppm), best.w.hi - hw - 0.05 * p.ppm);
       const flur = ['flur', 'diele'].includes(best.b.type) ? best.b : best.a; const other = flur === best.a ? best.b : best.a;
-      const d = { id: uid(), a: flur.id, b: other.id, c, w: wd }; sp.doors.push(d); edState.sel = d.id; p.checked = false; save(); draw(); refreshSide(); return;
+      const d = { id: uid(), a: flur.id, b: other.id, c, w: wd, axis: best.w.axis, pos: best.w.pos }; sp.doors.push(d); edState.sel = d.id; p.checked = false; save(); draw(); refreshSide(); return;
     }
     if (t === 'window' || t === 'entry') {
       const ne = nearestEdge(p, x, y, true);
-      if (!ne) { toast('Bitte auf eine Außenwand klicken'); return; }
-      if (t === 'entry') { sp.entry = { room: ne.r.id, side: ne.sd, c: ne.c }; edState.sel = 'entry'; }
-      else { const df = winDef(ne.r.type); const w = Object.assign({ id: uid(), room: ne.r.id, side: ne.sd, c: ne.c }, df); sp.windows.push(w); edState.sel = w.id; }
+      if (!ne) { toast(t === 'entry' ? 'Eingang bitte auf eine Außenwand setzen – liegt er in einer Nische, die Nische zuerst mit „Erweitern“ zum Flur dazunehmen' : 'Bitte auf eine Außenwand klicken'); return; }
+      if (t === 'entry') { sp.entry = { room: ne.r.id, pi: ne.pi, side: ne.sd, c: ne.c }; edState.sel = 'entry'; }
+      else { const df = winDef(ne.r.type); const w = Object.assign({ id: uid(), room: ne.r.id, pi: ne.pi, side: ne.sd, c: ne.c }, df); sp.windows.push(w); edState.sel = w.id; }
       p.checked = false; save(); draw(); refreshSide(); return;
     }
     if (t === 'fixture') {
@@ -702,8 +732,16 @@ function setupCanvas(p) {
       edState.sel = hit ? hit.dataset.id : null;
       const rm = hit && sp.rooms.find(r => r.id === hit.dataset.id);
       const fx = hit && sp.fixtures.find(f => f.id === hit.dataset.id);
-      if (rm) { edState.drag = { kind: 'move', room: rm, sx: x, sy: y, r0: rm.r.slice() }; sv.setPointerCapture(e.pointerId); }
+      if (rm) { edState.drag = { kind: 'move', room: rm, sx: x, sy: y, r0: rm.r.slice(), p0: (rm.parts || []).map(q => q.slice()) }; sv.setPointerCapture(e.pointerId); }
       if (fx) { edState.drag = { kind: 'fx', fx, sx: x, sy: y, p0: [fx.x, fx.y] }; sv.setPointerCapture(e.pointerId); }
+      const hid = hit && hit.dataset.id;
+      const op = hid && (sp.windows.find(w => w.id === hid) || sp.doors.find(q => q.id === hid) || (hid === 'entry' ? sp.entry : null));
+      if (op) {
+        let horiz, lo, hi, hw;
+        if (op.a) { const a = sp.rooms.find(r => r.id === op.a), b = sp.rooms.find(r => r.id === op.b), w = a && b && doorWall(p, op, a, b); if (!w) { draw(); refreshSide(); return; } horiz = w.axis === 'x'; lo = w.lo; hi = w.hi; hw = op.w / 2 * p.ppm; }
+        else { const rm2 = sp.rooms.find(r => r.id === op.room); const q = rectOf(rm2, op.pi); horiz = op.side === 'N' || op.side === 'S'; lo = horiz ? q[0] : q[1]; hi = horiz ? q[2] : q[3]; hw = (op.w || 1.0) / 2 * p.ppm; }
+        edState.drag = { kind: 'op', o: op, horiz, s: horiz ? x : y, c0: op.c, lo: lo + hw, hi: hi - hw }; sv.setPointerCapture(e.pointerId);
+      }
       draw(); refreshSide();
     }
   };
@@ -715,7 +753,9 @@ function setupCanvas(p) {
       // Größe beibehalten: an der zuerst gerasteten Kante ausrichten
       if (Math.abs((d.room.r[2] - d.room.r[0]) - w) > 0.5) { if (d.room.r[0] !== d.r0[0] + dx) d.room.r[2] = d.room.r[0] + w; else d.room.r[0] = d.room.r[2] - w; }
       if (Math.abs((d.room.r[3] - d.room.r[1]) - h) > 0.5) { if (d.room.r[1] !== d.r0[1] + dy) d.room.r[3] = d.room.r[1] + h; else d.room.r[1] = d.room.r[3] - h; }
+      const ddx = d.room.r[0] - d.r0[0], ddy = d.room.r[1] - d.r0[1]; if (d.p0.length) d.room.parts = d.p0.map(q => [q[0] + ddx, q[1] + ddy, q[2] + ddx, q[3] + ddy]);
       d.moved = true; draw(); }
+    if (d.kind === 'op') { d.o.c = Math.min(Math.max(d.c0 + (d.horiz ? x : y) - d.s, d.lo), Math.max(d.lo, d.hi)); d.moved = true; draw(); }
     if (d.kind === 'fx') { d.fx.x = d.p0[0] + x - d.sx; d.fx.y = d.p0[1] + y - d.sy; d.moved = true; draw(); }
   };
   const up = e => {
@@ -725,6 +765,14 @@ function setupCanvas(p) {
       let r = [Math.min(d.x0, d.x1), Math.min(d.y0, d.y1), Math.max(d.x0, d.x1), Math.max(d.y0, d.y1)];
       if (r[2] - r[0] < 0.6 * p.ppm || r[3] - r[1] < 0.6 * p.ppm) { draw(); toast('Raum ist zu klein – größer aufziehen'); return; }
       r = edState.tool === 'balcony' ? snapRect(p, r) : snapNew(p, r);
+      if (edState.tool === 'part') {
+        const tol = 0.05 * p.ppm, touches = rm => RECTS(rm).some(q => wallsRR(p, q, r, tol).length);
+        const selRm = p.spec.rooms.find(x => x.id === edState.sel);
+        const host = (selRm && touches(selRm)) ? selRm : p.spec.rooms.find(touches);
+        if (!host) { draw(); toast('Die Erweiterung muss direkt an den Raum grenzen'); return; }
+        host.parts = (host.parts || []).concat([r]); edState.sel = host.id;
+        p.checked = false; save(); draw(); refreshSide(); toast('Erweiterung zu „' + host.name + '“ hinzugefügt'); return;
+      }
       if (edState.tool === 'balcony') { p.spec.balcony = { r }; edState.sel = 'balcony'; }
       else {
         const n = p.spec.rooms.filter(x => x.type === edState.rtype).length;
@@ -758,8 +806,8 @@ function delSel() {
   }
   edState.sel = null; p.checked = false; save(); draw(); refreshSide();
 }
-function openingLine(p, r, side, c, w) {
-  const e = edgeOf(r, side), hw = w / 2 * p.ppm;
+function openingLine(p, r, side, c, w, pi) {
+  const e = edgeOfR(rectOf(r, pi), side), hw = w / 2 * p.ppm;
   return (side === 'N' || side === 'S') ? [c - hw, e, c + hw, e] : [e, c - hw, e, c + hw];
 }
 function draw() {
@@ -772,15 +820,15 @@ function draw() {
   let labels = '';
   sp.rooms.forEach(r => {
     const lx = r.r[0] + 6 * k, ly = r.r[1] + 6 * k;
-    h += `<g class="rm ${sel === r.id ? 'sel' : ''}" data-id="${r.id}"><rect x="${r.r[0]}" y="${r.r[1]}" width="${rw(r)}" height="${rh(r)}"/></g>`;
+    h += `<g class="rm ${sel === r.id ? 'sel' : ''}" data-id="${r.id}">${RECTS(r).map((q, i) => `<rect ${i ? 'class="pt" ' : ''}x="${q[0]}" y="${q[1]}" width="${q[2] - q[0]}" height="${q[3] - q[1]}"/>`).join('')}</g>`;
     labels += `<text class="lbl" x="${lx}" y="${ly + fs * 0.95}" font-size="${fs}">${esc(r.name)}${p.ppm ? ` <tspan class="a" font-size="${fs * 0.9}">${nf1.format(m2(p, r))} m²</tspan>` : ''}</text>`;
   });
-  sp.doors.forEach(d => { const a = sp.rooms.find(r => r.id === d.a), b = sp.rooms.find(r => r.id === d.b); if (!a || !b) return; const w = sharedWall(p, a, b)[0]; if (!w) return; const hw = d.w / 2 * p.ppm;
+  sp.doors.forEach(d => { const a = sp.rooms.find(r => r.id === d.a), b = sp.rooms.find(r => r.id === d.b); if (!a || !b) return; const w = doorWall(p, d, a, b); if (!w) return; const hw = d.w / 2 * p.ppm;
     const L = w.axis === 'x' ? [d.c - hw, w.pos, d.c + hw, w.pos] : [w.pos, d.c - hw, w.pos, d.c + hw];
     h += `<g class="dr ${sel === d.id ? 'sel' : ''}" data-id="${d.id}"><line x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/><line class="hit" x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/></g>`; });
-  sp.windows.forEach(w => { const r = sp.rooms.find(x => x.id === w.room); if (!r) return; const L = openingLine(p, r, w.side, w.c, w.w);
+  sp.windows.forEach(w => { const r = sp.rooms.find(x => x.id === w.room); if (!r) return; const L = openingLine(p, r, w.side, w.c, w.w, w.pi);
     h += `<g class="wn ${sel === w.id ? 'sel' : ''}" data-id="${w.id}"><line x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/><line class="hit" x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/></g>`; });
-  if (sp.entry) { const r = sp.rooms.find(x => x.id === sp.entry.room); if (r) { const L = openingLine(p, r, sp.entry.side, sp.entry.c, 1.0); h += `<g class="en ${sel === 'entry' ? 'sel' : ''}" data-id="entry"><line x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/><line class="hit" x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/></g>`; } }
+  if (sp.entry) { const r = sp.rooms.find(x => x.id === sp.entry.room); if (r) { const L = openingLine(p, r, sp.entry.side, sp.entry.c, 1.0, sp.entry.pi); h += `<g class="en ${sel === 'entry' ? 'sel' : ''}" data-id="entry"><line x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/><line class="hit" x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}"/></g>`; } }
   if (p.ppm) sp.fixtures.forEach(f => { const [n, w0, d0] = FX[f.type]; const rot = f.rot % 180 === 90; const w = (rot ? d0 : w0) * p.ppm, dd = (rot ? w0 : d0) * p.ppm;
     h += `<g class="fx ${sel === f.id ? 'sel' : ''}" data-id="${f.id}"><rect x="${f.x - w / 2}" y="${f.y - dd / 2}" width="${w}" height="${dd}" rx="${4 * k}"/><text x="${f.x}" y="${f.y + fs * 0.32}" text-anchor="middle" font-size="${fs * 0.75}">${FX[f.type][3]}</text><title>${n}</title></g>`; });
   h += labels;
@@ -808,11 +856,13 @@ function renderProps(p) {
   if (rm) h += `<div class="props"><label class="f">Raumtyp<select class="sel" data-f="type">${Object.entries(RT).map(([k, n]) => `<option value="${k}" ${rm.type === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="f">Name<input class="inp" data-f="name" value="${esc(rm.name)}"></label>
     <div class="two"><div class="kv"><span>Gemessen</span><b>${nf1.format(m2(p, rm))} m²</b></div><label class="f">Fläche laut Plan<input class="inp" data-f="plan" inputmode="decimal" value="${rm.plan ? String(rm.plan).replace('.', ',') : ''}" placeholder="m²"></label></div>
-    <div class="kv"><span>Maße</span><b>${nf2.format(rw(rm) / p.ppm)} × ${nf2.format(rh(rm) / p.ppm)} m</b></div>
+    <div class="kv"><span>Maße${rm.parts && rm.parts.length ? ' Hauptteil' : ''}</span><b>${nf2.format(rw(rm) / p.ppm)} × ${nf2.format(rh(rm) / p.ppm)} m</b></div>
+    ${rm.parts && rm.parts.length ? `<div class="kv"><span>Erweiterungen</span><b>${rm.parts.length}</b></div><button class="btn" type="button" data-unpart>Letzte Erweiterung entfernen</button>` : `<button class="btn" type="button" data-addpart>Ecke / Nische ergänzen</button>`}
     <button class="btn danger" type="button" data-del>${ico('trash')}Raum löschen</button></div>`;
   else if (dr) h += `<div class="props"><div class="kv"><span>Tür</span><b>${esc((sp.rooms.find(r => r.id === dr.a) || {}).name)} ↔ ${esc((sp.rooms.find(r => r.id === dr.b) || {}).name)}</b></div>
-    <label class="f">Breite (m)<select class="sel" data-f="w">${[0.76, 0.885, 1.01].map(v => `<option value="${v}" ${dr.w === v ? 'selected' : ''}>${nf2.format(v)}</option>`).join('')}</select></label><button class="btn danger" type="button" data-del>${ico('trash')}Tür löschen</button></div>`;
+    <p class="sub" style="margin:0">Zum Verschieben die Tür entlang der Wand ziehen.</p><label class="f">Breite (m)<select class="sel" data-f="w">${[0.76, 0.885, 1.01].map(v => `<option value="${v}" ${dr.w === v ? 'selected' : ''}>${nf2.format(v)}</option>`).join('')}</select></label><button class="btn danger" type="button" data-del>${ico('trash')}Tür löschen</button></div>`;
   else if (wn) h += `<div class="props"><div class="kv"><span>Fenster in</span><b>${esc((sp.rooms.find(r => r.id === wn.room) || {}).name)}</b></div>
+    <p class="sub" style="margin:0">Zum Verschieben das Fenster entlang der Wand ziehen.</p>
     <div class="two"><label class="f">Breite (m)<input class="inp" data-f="w" inputmode="decimal" value="${String(wn.w).replace('.', ',')}"></label><label class="f">Brüstung (m)<input class="inp" data-f="sill" inputmode="decimal" value="${String(wn.sill).replace('.', ',')}"></label></div>
     <label class="f"><span><input type="checkbox" data-f="tuer" ${wn.sill < 0.05 ? 'checked' : ''}> Balkon- / Terrassentür (bodentief)</span></label><button class="btn danger" type="button" data-del>${ico('trash')}Fenster löschen</button></div>`;
   else if (fx) h += `<div class="props"><div class="kv"><span>Ausstattung</span><b>${FX[fx.type][0]}</b></div><div class="row"><button class="btn" type="button" data-rot>Drehen 90°</button><button class="btn danger" type="button" data-del>${ico('trash')}Löschen</button></div></div>`;
@@ -829,6 +879,8 @@ function renderProps(p) {
     p.checked = false; save(); draw(); refreshSide();
   }));
   const d = el.querySelector('[data-del]'); if (d) d.addEventListener('click', delSel);
+  const up = el.querySelector('[data-unpart]'); if (up) up.addEventListener('click', () => { rm.parts.pop(); sp.windows = sp.windows.filter(w => !(w.room === rm.id && w.pi >= rm.parts.length)); if (sp.entry && sp.entry.room === rm.id && sp.entry.pi >= rm.parts.length) sp.entry = null; p.checked = false; save(); draw(); refreshSide(); });
+  const ap = el.querySelector('[data-addpart]'); if (ap) ap.addEventListener('click', () => setTool('part'));
   const ro = el.querySelector('[data-rot]'); if (ro) ro.addEventListener('click', () => { fx.rot = (fx.rot + 90) % 360; p.checked = false; save(); draw(); });
 }
 
