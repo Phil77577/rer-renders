@@ -958,8 +958,10 @@ function drawPh(ph) {
 }
 function listUnits(ph) {
   const el = $('#ulist'); if (!el) return;
-  el.innerHTML = ph.units.length ? ph.units.map(u => `<div class="row" style="margin-bottom:6px"><input class="inp" style="flex:1" data-ul="${u.id}" value="${esc(u.label)}" aria-label="Bezeichnung"><button class="btn danger" type="button" data-ud="${u.id}" aria-label="Löschen">${ico('trash')}</button></div>`).join('') : '<p class="sub" style="margin:0">Noch keine Wohnung markiert.</p>';
+  const opts = u => `<option value="">Grundriss wählen …</option>` + S.plans.map(p => `<option value="${p.id}" ${u.plan === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  el.innerHTML = ph.units.length ? ph.units.map(u => `<div style="display:grid;gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)"><div class="row"><input class="inp" style="flex:1" data-ul="${u.id}" value="${esc(u.label)}" aria-label="Bezeichnung"><button class="btn danger" type="button" data-ud="${u.id}" aria-label="Löschen">${ico('trash')}</button></div><select class="sel" data-up="${u.id}" aria-label="Grundriss dieser Wohnung">${opts(u)}</select></div>`).join('') : '<p class="sub" style="margin:0">Noch keine Wohnung markiert.</p>';
   el.querySelectorAll('[data-ul]').forEach(i => i.addEventListener('input', () => { ph.units.find(u => u.id === i.dataset.ul).label = i.value; save(); drawPh(ph); }));
+  el.querySelectorAll('[data-up]').forEach(i => i.addEventListener('change', () => { ph.units.find(u => u.id === i.dataset.up).plan = i.value || null; save(); }));
   el.querySelectorAll('[data-ud]').forEach(b => b.addEventListener('click', () => { ph.units = ph.units.filter(u => u.id !== b.dataset.ud); save(); drawPh(ph); listUnits(ph); renderSteps(); }));
 }
 
@@ -994,7 +996,7 @@ function sketch(p) {
 }
 function vFreigabe() {
   const plans = S.plans, ready = plans.length && plans.every(p => p.checked && !validate(p).some(c => c.lvl === 'err'));
-  const units = plans.reduce((a, p) => a + (+p.count || 1), 0), photos = S.photos.reduce((a, p) => a + p.units.length, 0);
+  const units = plans.reduce((a, p) => a + (+p.count || 1), 0), photos = S.photos.reduce((a, p) => a + p.units.length, 0), noPlan = S.photos.reduce((a, p) => a + p.units.filter(u => !u.plan || !S.plans.some(x => x.id === u.plan)).length, 0);
   const jobs = store.get('immone-jobs-v1', []);
   $('#view').innerHTML = `<section class="card"><h2>Zusammenfassung & Freigabe</h2><p class="sub">${esc(S.obj.name || 'Ohne Namen')} · ${esc([S.obj.strasse, S.obj.ort].filter(Boolean).join(', ') || 'keine Adresse')}</p>
     <table class="sum"><thead><tr><th>Wohnungstyp</th><th>Anzahl</th><th>Räume</th><th>Wohnfläche</th><th>Status</th></tr></thead><tbody>
@@ -1002,6 +1004,7 @@ function vFreigabe() {
     </tbody></table>
     <div class="grid3" style="margin-top:16px">${plans.filter(p => p.ppm && p.spec.rooms.length).map(p => `<div class="preview card" style="padding:12px"><h3>${esc(p.name)}</h3>${sketch(p)}</div>`).join('')}</div>
     <div class="grid3" style="margin-top:16px"><div class="kv"><span>Wohnungen gesamt</span><b>${units}</b></div><div class="kv"><span>Davon auf Fotos markiert</span><b>${photos}</b></div><div class="kv"><span>Zu rendernde Typen</span><b>${plans.length}</b></div></div>
+    ${noPlan ? `<div class="note" style="margin-top:14px">${ico('info')}<span>${noPlan} markierte Wohnung${noPlan > 1 ? 'en haben' : ' hat'} noch keinen Grundriss zugeordnet (Schritt Außenfotos).</span></div>` : ''}
     ${photos < units ? `<div class="note" style="margin-top:14px">${ico('info')}<span>Auf den Außenfotos sind ${photos} von ${units} Wohnungen markiert. Das Rendern geht trotzdem; im Navigator sind dann nur die markierten anklickbar.</span></div>` : ''}
     <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="order" ${ready ? '' : 'disabled'}>${ico('play')}Visualisierung beauftragen</button>${ready ? '' : '<span class="sub" style="margin:0">Erst alle Grundrisse prüfen und bestätigen.</span>'}</div>
     <div class="note" style="margin-top:14px;margin-bottom:0">${ico('info')}<span>Prototyp: Der Auftrag wird als Datei heruntergeladen. Später geht er automatisch an den Render-Server, und du bekommst eine E-Mail, wenn alles fertig ist.</span></div>
@@ -1009,7 +1012,7 @@ function vFreigabe() {
   ${jobs.length ? `<section class="card" style="margin-top:14px"><h3>Aufträge</h3><table class="sum"><thead><tr><th>Objekt</th><th>Erstellt</th><th>Typen</th><th>Status</th></tr></thead><tbody>${jobs.map(j => `<tr><td>${esc(j.name)}</td><td>${new Date(j.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</td><td>${j.n}</td><td><span class="pill warn">Wartet auf Rendern</span></td></tr>`).join('')}</tbody></table></section>` : ''}
   ${foot()}`;
   const b = $('#order'); if (b) b.addEventListener('click', () => {
-    const job = { version: 1, erstellt: new Date().toISOString(), objekt: S.obj, stil: S.style, typen: plans.map(exportSpec), fotos: S.photos.map(p => ({ name: p.name, wohnungen: p.units })) };
+    const job = { version: 1, erstellt: new Date().toISOString(), objekt: S.obj, stil: S.style, typen: plans.map(exportSpec), fotos: S.photos.map(p => ({ name: p.name, wohnungen: p.units.map(u => ({ label: u.label, punkte: u.pts, grundriss: (S.plans.find(x => x.id === u.plan) || {}).name || null })) })) };
     download('auftrag_' + slug(S.obj.name || 'objekt') + '.json', JSON.stringify(job, null, 1));
     jobs.unshift({ name: S.obj.name || 'Ohne Namen', t: Date.now(), n: plans.length }); store.set('immone-jobs-v1', jobs.slice(0, 20));
     toast('Auftrag erstellt'); vFreigabe(); bindFoot();
