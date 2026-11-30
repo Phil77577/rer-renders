@@ -6,3 +6,4 @@
 17:23:41   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
 17:25:00 Draufsicht fertig
 17:33:06 T1 wohnen final fertig (429 s, Belichtung +0.88, Band 0.098->0.200)
+17:40:33 T1 kueche final fertig (403 s, Belichtung +1.04, Band 0.087->0.203)
