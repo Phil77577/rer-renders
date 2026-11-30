@@ -18,3 +18,4 @@
 17:04:49 T1 bad pv fertig (51 s, Belichtung -0.59, Band 0.274->0.199)
 17:06:23 T1 flur pv fertig (53 s, Belichtung +0.28, Band 0.155->0.191)
 17:08:00 T1 abstell pv fertig (55 s, Belichtung +0.69, Band 0.114->0.197)
+17:09:21 T1 balkon pv fertig (39 s, Belichtung -0.95, Band 0.368->0.254)
