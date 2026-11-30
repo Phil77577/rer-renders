@@ -7,3 +7,4 @@
 16:55:27   - {"art": "Moebel vor Fenster", "objekt": "KAT_kueche.001", "raum": "kueche", "fenster": "S 6.1", "ueberlappung_cm": 5, "hoehe_ueber_bruestung_cm": 180}
 16:55:29   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "E 4.09", "ueberlappung_cm": 28, "hoehe_ueber_bruestung_cm": 95}
 16:55:30   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
+16:55:32   - {"art": "Tuer blockiert", "objekt": "Regalboden", "raum": "abstell", "tuer_zu": "flur"}
