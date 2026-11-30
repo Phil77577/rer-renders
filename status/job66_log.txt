@@ -9,3 +9,4 @@
 16:55:30   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
 16:55:32   - {"art": "Tuer blockiert", "objekt": "Regalboden", "raum": "abstell", "tuer_zu": "flur"}
 16:55:34   - {"art": "Tuer blockiert", "objekt": "Regalboden.001", "raum": "abstell", "tuer_zu": "flur"}
+16:55:35   - {"art": "Tuer blockiert", "objekt": "Regalboden.002", "raum": "abstell", "tuer_zu": "flur"}
