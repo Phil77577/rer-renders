@@ -3,3 +3,4 @@
 18:32:28 Kameras {"schlafen": [8.51, 8.13, 1.5], "abstell": [2.9, 6.54, 1.5], "wohnen": [7.18, 4.88, 1.5], "kind": [1.35, 0.6, 1.5], "bad": [3.18, 1.4, 1.5], "kueche": [6.88, 2.06, 1.5], "flur": [0.8, 5.27, 1.5], "balkon": [10.51, 2.38, 1.5]} Abstaende {"schlafen": [1.04, 1.02, 0.75], "abstell": null, "wohnen": [2.13, 1.21, 0.75], "kind": [1.43, 0.48, 0.75], "bad": [0.52, 0.37, 0.5], "kueche": [1.33, 0.39, 0.6], "flur": [0.75, 2.76, 0.75]}
 18:32:30 gebaut
 18:33:23 Selbstkontrolle: 1 Befunde
+18:33:24   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
