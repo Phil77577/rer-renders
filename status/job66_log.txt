@@ -13,3 +13,4 @@
 18:13:30 T1 flur final fertig (449 s, Belichtung +0.29, Band 0.154->0.192)
 18:22:55 T1 abstell final fertig (519 s, Belichtung +0.69, Band 0.114->0.197)
 18:27:01 T1 balkon final fertig (199 s, Belichtung -1.16, Band 0.404->0.267)
+18:27:03 ALLE FERTIG
