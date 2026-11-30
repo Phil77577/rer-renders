@@ -5,3 +5,4 @@
 18:33:23 Selbstkontrolle: 1 Befunde
 18:33:24   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
 18:34:37 Draufsicht fertig
+18:43:03 T1 wohnen final fertig (431 s, Belichtung +0.87, Band 0.100->0.199)
