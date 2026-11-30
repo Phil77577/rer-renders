@@ -10,3 +10,4 @@
 17:48:54 T1 schlafen final fertig (452 s, Belichtung +1.15, Band 0.080->0.205)
 17:56:48 T1 kind final fertig (420 s, Belichtung +0.97, Band 0.092->0.200)
 18:05:14 T1 bad final fertig (458 s, Belichtung -0.59, Band 0.274->0.199)
+18:13:30 T1 flur final fertig (449 s, Belichtung +0.29, Band 0.154->0.192)
