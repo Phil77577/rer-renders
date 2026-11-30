@@ -4,3 +4,4 @@
 18:32:30 gebaut
 18:33:23 Selbstkontrolle: 1 Befunde
 18:33:24   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
+18:34:37 Draufsicht fertig
