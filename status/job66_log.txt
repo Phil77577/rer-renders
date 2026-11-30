@@ -4,3 +4,4 @@
 16:54:26 gebaut
 16:55:24 Selbstkontrolle: 7 Befunde
 16:55:25   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "kueche", "fenster": "S 6.1", "ueberlappung_cm": 93, "hoehe_ueber_bruestung_cm": 29}
+16:55:27   - {"art": "Moebel vor Fenster", "objekt": "KAT_kueche.001", "raum": "kueche", "fenster": "S 6.1", "ueberlappung_cm": 5, "hoehe_ueber_bruestung_cm": 180}
