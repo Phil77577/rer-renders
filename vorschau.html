@@ -30,7 +30,7 @@ main { position: relative; min-height: 0; }
 .plan rect.rm { fill: var(--roomf); }
 .plan g.cur rect.rm { fill: var(--cur); }
 .plan g[data-r]:hover rect.rm { fill: var(--hov); }
-.plan rect.bal { fill: url(#hatch); } .plan rect.balo { fill: none; stroke: var(--wall); stroke-width: .04; stroke-dasharray: .14 .1; }
+.plan rect.bal { fill: url(#hatch); } .plan .balo { fill: none; stroke: var(--wall); stroke-width: .04; stroke-dasharray: .14 .1; }
 .plan rect.balhit { fill: transparent; } .plan g.cur rect.balhit { fill: rgba(127,166,184,.25); }
 .plan .hl { stroke: var(--hatch); stroke-width: .03; }
 .plan line.win { stroke: #7FA6B8; stroke-width: .09; } .plan line.ent { stroke: #FF6574; stroke-width: .08; stroke-linecap: round; }
@@ -85,14 +85,31 @@ view.addEventListener('wheel', e => { e.preventDefault(); fov = Math.max(35, Mat
 (function loop() { requestAnimationFrame(loop); const phi = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon); camera.lookAt(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)); renderer.render(scene, camera); })();
 function drawPlan(sp) {
   const RR = r => [r.rect].concat(r.parts || []);
-  const bal = sp.balcony ? [sp.balcony].concat(sp.balcony_parts || []) : [];
+  const W0 = .24, rr0 = sp.rooms.flatMap(r => [r.rect].concat(r.parts || []));
+  // Balkon bündig an die gezeichnete Wand (Phil 30.11.: Balkon hing mit Abstand neben der Fassade)
+  const snapB = q => { q = q.slice(); rr0.forEach(r => {
+      const ox = Math.min(q[2], r[2]) - Math.max(q[0], r[0]), oy = Math.min(q[3], r[3]) - Math.max(q[1], r[1]), e = W0 / 2 + .03;
+      if (ox > .2) { if (q[1] - r[3] > -.05 && q[1] - r[3] < .45) q[1] = r[3] + e; if (r[1] - q[3] > -.05 && r[1] - q[3] < .45) q[3] = r[1] - e; }
+      if (oy > .2) { if (q[0] - r[2] > -.05 && q[0] - r[2] < .45) q[0] = r[2] + e; if (r[0] - q[2] > -.05 && r[0] - q[2] < .45) q[2] = r[0] - e; } }); return q; };
+  const bal0 = sp.balcony ? [sp.balcony].concat(sp.balcony_parts || []) : [], bal = bal0.map(snapB);
+  bal0.forEach((ao, i) => bal0.forEach((bo, j) => { if (i === j) return; const a = bal[i], b = bal[j];   // Balkonteile untereinander bündig halten
+    if (Math.abs(ao[2] - bo[0]) < .03 && Math.min(ao[3], bo[3]) - Math.max(ao[1], bo[1]) > .2) { const v = Math.min(a[2], b[0]); a[2] = v; b[0] = v; }
+    if (Math.abs(ao[3] - bo[1]) < .03 && Math.min(ao[2], bo[2]) - Math.max(ao[0], bo[0]) > .2) { const v = Math.min(a[3], b[1]); a[3] = v; b[1] = v; } }));
   const all = sp.rooms.flatMap(RR).concat(bal);
   const pad = .45, x0 = Math.min(...all.map(r => r[0])) - pad, x1 = Math.max(...all.map(r => r[2])) + pad, y0 = Math.min(...all.map(r => r[1])) - pad, y1 = Math.max(...all.map(r => r[3])) + pad;
   const Y = y => y1 - y + y0, W = .24;
   const R = (q, e = 0, cls = '', extra = '') => `<rect ${cls ? `class="${cls}"` : ''} x="${q[0] - e}" y="${Y(q[3]) - e}" width="${q[2] - q[0] + 2 * e}" height="${q[3] - q[1] + 2 * e}" ${extra}/>`;
   let s = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Grundriss"><defs><pattern id="hatch" width=".25" height=".25" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2=".25" class="hl"/></pattern></defs>`;
   bal.forEach(q => { s += R(q, 0, 'bal'); });
-  if (bal.length) { const ob = bal.map(q => [q[0], q[1], q[2], q[3]]); s += ob.map(q => R(q, 0, 'balo')).join(''); }
+  // gestrichelte Kante nur dort, wo der Balkon frei ist (nicht an Wand oder anderem Balkonteil)
+  const cutI = (a, b, hs) => { let sg = [[a, b]]; hs.forEach(([h0, h1]) => { sg = sg.flatMap(([s0, s1]) => h1 <= s0 || h0 >= s1 ? [[s0, s1]] : [[s0, Math.max(s0, h0)], [Math.min(s1, h1), s1]]); }); return sg.filter(([s0, s1]) => s1 - s0 > .03); };
+  bal.forEach((q, i) => { ['N', 'S', 'E', 'W'].forEach(sd => {
+    const hor = sd === 'N' || sd === 'S', a0 = hor ? q[0] : q[1], a1 = hor ? q[2] : q[3], ev = sd === 'N' ? q[3] : sd === 'S' ? q[1] : sd === 'E' ? q[2] : q[0], hs = [];
+    rr0.map(r => [r, W0 / 2 + .03]).concat(bal.filter((_, j) => j !== i).map(r => [r, 0])).forEach(([r, e]) => {
+      const lo = hor ? r[0] - e : r[1] - e, hi = hor ? r[2] + e : r[3] + e;
+      const gap = sd === 'N' ? (r[1] - e) - ev : sd === 'S' ? ev - (r[3] + e) : sd === 'E' ? (r[0] - e) - ev : ev - (r[2] + e);
+      if (gap > -.06 && gap < .06) hs.push([lo, hi]); });
+    cutI(a0, a1, hs).forEach(([s0, s1]) => { s += hor ? `<line class="balo" x1="${s0}" y1="${Y(ev)}" x2="${s1}" y2="${Y(ev)}"/>` : `<line class="balo" x1="${ev}" y1="${Y(s0)}" x2="${ev}" y2="${Y(s1)}"/>`; }); }); });
   // Wände: alle Räume mit Wanddicke dunkel, darüber die Räume hell -> Lücken zwischen Räumen werden Wand
   sp.rooms.forEach(r => RR(r).forEach(q => { s += R(q, W / 2 + .03, 'wall'); }));
   // kleine Zwischenräume (Schächte, Lücken < 80 cm) zwischen Räumen ebenfalls als Wand
