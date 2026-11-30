@@ -1,0 +1,53 @@
+{
+ "anzahl": 7,
+ "fehler": [
+  {
+   "art": "Moebel vor Fenster",
+   "objekt": "KAT_essgruppe.001",
+   "raum": "kueche",
+   "fenster": "S 6.1",
+   "ueberlappung_cm": 93,
+   "hoehe_ueber_bruestung_cm": 29
+  },
+  {
+   "art": "Moebel vor Fenster",
+   "objekt": "KAT_kueche.001",
+   "raum": "kueche",
+   "fenster": "S 6.1",
+   "ueberlappung_cm": 5,
+   "hoehe_ueber_bruestung_cm": 180
+  },
+  {
+   "art": "Moebel vor Fenster",
+   "objekt": "KAT_sofa3.001",
+   "raum": "wohnen",
+   "fenster": "E 4.09",
+   "ueberlappung_cm": 28,
+   "hoehe_ueber_bruestung_cm": 95
+  },
+  {
+   "art": "Tuer blockiert",
+   "objekt": "NEU_dusche.001",
+   "raum": "bad",
+   "tuer_zu": "flur"
+  },
+  {
+   "art": "Tuer blockiert",
+   "objekt": "Regalboden",
+   "raum": "abstell",
+   "tuer_zu": "flur"
+  },
+  {
+   "art": "Tuer blockiert",
+   "objekt": "Regalboden.001",
+   "raum": "abstell",
+   "tuer_zu": "flur"
+  },
+  {
+   "art": "Tuer blockiert",
+   "objekt": "Regalboden.002",
+   "raum": "abstell",
+   "tuer_zu": "flur"
+  }
+ ]
+}
