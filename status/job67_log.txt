@@ -1,12 +1,1 @@
-19:51:35 PLATZHALTER-Materialien: Balkondielen, Beton hell, Decke, Eichenparkett, Fensterbank Stein, Fensterrahmen anthrazit, Fliese Boden anthrazit, Fliese Wand hell, Glas, Sockelleiste, Tuer weiss lackiert, Wand weiss
-19:51:40 FEHLER Traceback (most recent call last):
-  File "/Users/philrose/Documents/RER_Wohnungsnavigator/rer_job67.py", line 292, in <module>
-    C=build66(); log("gebaut")
-  File "/Users/philrose/Documents/RER_Wohnungsnavigator/rer_job67.py", line 221, in build66
-    g['prep_katalog'](); P=g['build'](SPEC); MC=bpy.data.collections['Moebel']
-                           ~~~~~~~~~~^^^^^^
-  File "<string>", line 250, in build
-  File "<string>", line 353, in spots
-  File "<string>", line 34, in M
-KeyError: 'bpy_prop_collection[key]: key "Spot Ring weiss" not found'
-
+19:54:22 PLATZHALTER-Materialien: Balkondielen, Beton hell, Decke, Eichenparkett, Fensterbank Stein, Fensterrahmen anthrazit, Fliese Boden anthrazit, Fliese Wand hell, Glas, Sockelleiste, Tuer weiss lackiert, Wand weiss
