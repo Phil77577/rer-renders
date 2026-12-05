@@ -11,3 +11,4 @@
 20:02:30   - {"art": "Moebel vor Fenster", "objekt": "NEU_schreibtisch_kind.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 57, "hoehe_ueber_bruestung_cm": 80}
 20:02:58 Draufsicht fertig
 20:03:54 T1 kind pv fertig (30 s, Belichtung +1.36, Band 0.067->0.209)
+20:04:43 T1 bad pv fertig (31 s, Belichtung +0.45, Band 0.138->0.192)
