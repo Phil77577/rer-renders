@@ -18,3 +18,4 @@
 22:02:42 T1 abstell pv fertig (36 s, Belichtung +0.84, Band 0.102->0.199)
 22:03:21 T1 balkon pv fertig (21 s, Belichtung -1.16, Band 0.404->0.267)
 22:03:22 Vorschau-Zeit gesamt 405 s
+22:03:24 VORSCHAU FERTIG
