@@ -23,3 +23,4 @@
 20:08:56 Vorschau-Zeit gesamt 54 s
 20:08:58 VORSCHAU FERTIG
 20:10:05 T1 bad pv fertig (33 s, Belichtung -0.38, Band 0.241->0.194)
+20:10:07 Vorschau-Zeit gesamt 55 s
