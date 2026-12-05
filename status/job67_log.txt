@@ -1,12 +1,1 @@
-19:54:22 PLATZHALTER-Materialien: Balkondielen, Beton hell, Decke, Eichenparkett, Fensterbank Stein, Fensterrahmen anthrazit, Fliese Boden anthrazit, Fliese Wand hell, Glas, Sockelleiste, Tuer weiss lackiert, Wand weiss
-19:54:27 PLATZHALTER-Material: Spot Ring weiss
-19:54:29 PLATZHALTER-Material: Spot Linse
-19:55:44 Regeln [["bett", ["W", 8.68]], ["schrank", ["N", 1.2]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", "in Kueche"], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", "W"], ["baumregal", "E"], ["ausstattung_bad", [["dusche", "Ecke + Vorwand"], ["wanne", "ok"], ["wc", "E"], ["waschtisch", "E"], ["waschm", "W"]]], ["handtuch", "W"], ["kueche_raum", "W"], ["essgruppe_kueche", [6.55, 0.89]], ["schuhschrank", null]] | Stil ["wand", "fliese-grau", "kueche-weiss"]
-19:55:46 Kameras {"schlafen": [8.66, 7.88, 1.5], "abstell": [2.9, 6.54, 1.5], "wohnen": [7.18, 4.88, 1.5], "kind": [0.8, 3.3, 1.5], "bad": [3.18, 1.4, 1.5], "kueche": [6.88, 2.06, 1.5], "flur": [0.8, 5.27, 1.5], "balkon": [10.51, 2.38, 1.5]} Abstaende {"schlafen": [1.29, 1.17, 0.75], "abstell": null, "wohnen": [2.13, 1.21, 0.75], "kind": "fest", "bad": [0.52, 0.37, 0.5], "kueche": [1.33, 0.39, 0.6], "flur": [0.75, 2.76, 0.75]}
-19:55:48 gebaut
-19:56:04 Selbstkontrolle: 4 Befunde
-19:56:05   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "E 4.09", "ueberlappung_cm": 28, "hoehe_ueber_bruestung_cm": 95}
-19:56:07   - {"art": "Moebel vor Fenster", "objekt": "NEU_bett_kind2.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 37, "hoehe_ueber_bruestung_cm": 62}
-19:56:09   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
-19:56:11   - {"art": "Moebel vor Fenster", "objekt": "NEU_schreibtisch_kind.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 57, "hoehe_ueber_bruestung_cm": 80}
-20:00:03 DRAUFSICHT FERTIG
+20:00:50 PLATZHALTER-Materialien: Balkondielen, Beton hell, Decke, Eichenparkett, Fensterbank Stein, Fensterrahmen anthrazit, Fliese Boden anthrazit, Fliese Wand hell, Glas, Sockelleiste, Tuer weiss lackiert, Wand weiss
