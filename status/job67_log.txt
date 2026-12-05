@@ -8,3 +8,4 @@
 21:56:00   - {"art": "Moebel vor Fenster", "objekt": "NEU_bett_kind2.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 37, "hoehe_ueber_bruestung_cm": 62}
 21:56:01   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
 21:56:03   - {"art": "Moebel vor Fenster", "objekt": "NEU_schreibtisch_kind.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 57, "hoehe_ueber_bruestung_cm": 80}
+21:56:35 Draufsicht fertig
