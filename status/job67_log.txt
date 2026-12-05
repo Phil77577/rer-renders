@@ -1,1 +1,2 @@
 20:00:50 PLATZHALTER-Materialien: Balkondielen, Beton hell, Decke, Eichenparkett, Fensterbank Stein, Fensterrahmen anthrazit, Fliese Boden anthrazit, Fliese Wand hell, Glas, Sockelleiste, Tuer weiss lackiert, Wand weiss
+20:00:55 PLATZHALTER-Material: Spot Ring weiss
