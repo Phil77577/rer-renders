@@ -15,3 +15,4 @@
 22:00:03 T1 kind pv fertig (34 s, Belichtung +0.98, Band 0.091->0.202)
 22:00:56 T1 bad pv fertig (34 s, Belichtung -0.41, Band 0.247->0.195)
 22:01:47 T1 flur pv fertig (33 s, Belichtung +0.42, Band 0.140->0.192)
+22:02:42 T1 abstell pv fertig (36 s, Belichtung +0.84, Band 0.102->0.199)
