@@ -27,3 +27,4 @@
 20:10:09 VORSCHAU FERTIG
 20:11:18 T1 wohnen pv fertig (27 s, Belichtung +2.29, Band 0.032->0.231)
 20:12:04 T1 flur pv fertig (28 s, Belichtung +0.99, Band 0.090->0.201)
+20:12:55 T1 abstell pv fertig (33 s, Belichtung +1.08, Band 0.084->0.203)
