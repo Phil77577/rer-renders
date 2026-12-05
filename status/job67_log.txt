@@ -22,3 +22,4 @@
 22:03:40 im Viewer: wohnen
 22:03:46 im Viewer: kueche
 22:03:52 im Viewer: schlafen
+22:03:59 im Viewer: kind
