@@ -2,3 +2,4 @@
 13:25:55 Kameras {"schlafen": [2.15, 7.03, 1.5], "flur": [6.23, 6.39, 1.5], "bad": [3.06, 5.76, 1.5], "wohnen": [5.36, 2.38, 1.5], "balkon": [2.49, -0.32, 1.5]} Abstaende {"schlafen": [1.56, 0.48, 0.75], "flur": [0.91, 0.47, 0.75], "bad": [0.81, 0.66, 0.75], "wohnen": [1.27, 1.02, 0.75]}
 13:25:57 gebaut
 13:26:07 Selbstkontrolle: 1 Befunde
+13:26:09   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "S 2.72", "ueberlappung_cm": 27, "hoehe_ueber_bruestung_cm": 95}
