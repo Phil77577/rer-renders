@@ -9,3 +9,4 @@
 13:47:19 Vorschau-Zeit gesamt 51 s
 13:47:21 VORSCHAU FERTIG
 13:47:33 im Viewer: schlafen
+13:47:39 im Viewer: flur
