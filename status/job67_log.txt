@@ -11,3 +11,4 @@
 13:47:33 im Viewer: schlafen
 13:47:39 im Viewer: flur
 13:47:46 im Viewer: bad
+13:47:52 im Viewer: wohnen
