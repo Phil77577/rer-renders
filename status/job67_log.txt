@@ -4,3 +4,4 @@
 13:45:59 Selbstkontrolle: 2 Befunde
 13:46:00   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "fenster": "W 2.92", "ueberlappung_cm": 84, "hoehe_ueber_bruestung_cm": 79}
 13:46:02   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "fenster": "S 2.72", "ueberlappung_cm": 132, "hoehe_ueber_bruestung_cm": 79}
+13:46:26 Draufsicht fertig
