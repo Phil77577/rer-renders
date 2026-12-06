@@ -20,3 +20,4 @@
 17:25:09 T3 schlafen pv fertig (40 s, Belichtung +0.61, Band 0.122->0.193)
 17:26:10 T3 kind pv fertig (40 s, Belichtung +0.40, Band 0.142->0.192)
 17:27:16 T3 abstell pv fertig (44 s, Belichtung -0.02, Band 0.192->0.190)
+17:28:10 T3 bad pv fertig (35 s, Belichtung +0.11, Band 0.177->0.190)
