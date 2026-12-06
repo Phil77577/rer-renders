@@ -14,3 +14,4 @@
 17:23:25 im Viewer: balkon
 17:23:28 plan.json Kameras aktualisiert
 17:23:30 ZEIGEN FERTIG
+17:23:35 Selbstkontrolle: 1 Befunde
