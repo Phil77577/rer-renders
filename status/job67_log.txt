@@ -26,3 +26,4 @@
 10:01:08 im Viewer: abstell
 10:01:16 im Viewer: balkon
 10:01:20 plan.json Kameras aktualisiert
+10:01:22 ZEIGEN FERTIG
