@@ -8,3 +8,4 @@
 13:50:46 T2 schlafen pv fertig (36 s, Belichtung +0.39, Band 0.144->0.192)
 13:51:29 T2 flur pv fertig (29 s, Belichtung +0.53, Band 0.129->0.194)
 13:52:12 T2 bad pv fertig (29 s, Belichtung -0.36, Band 0.239->0.194)
+13:52:51 T2 wohnen pv fertig (27 s, Belichtung +0.47, Band 0.135->0.193)
