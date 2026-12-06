@@ -1,13 +1,4 @@
 {
- "anzahl": 1,
- "fehler": [
-  {
-   "art": "Moebel vor Fenster",
-   "objekt": "KAT_essgruppe.001",
-   "raum": "wohnen",
-   "fenster": "S 5.28",
-   "ueberlappung_cm": 100,
-   "hoehe_ueber_bruestung_cm": 79
-  }
- ]
+ "anzahl": 0,
+ "fehler": []
 }
