@@ -5,3 +5,4 @@
 09:41:39   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "E 4.09", "ueberlappung_cm": 28, "hoehe_ueber_bruestung_cm": 95}
 09:41:41   - {"art": "Moebel vor Fenster", "objekt": "NEU_bett_kind2.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 37, "hoehe_ueber_bruestung_cm": 62}
 09:41:43   - {"art": "Moebel vor Fenster", "objekt": "NEU_schreibtisch_kind.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 57, "hoehe_ueber_bruestung_cm": 80}
+09:42:12 Draufsicht fertig
