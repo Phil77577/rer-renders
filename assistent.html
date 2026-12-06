@@ -257,6 +257,8 @@ function imgDel(id) { delete MEM[id]; db().then(d => { if (d) try { d.transactio
 // ---------- Zustand ----------
 const KEY = 'immone-assistent-v1';
 const blank = () => ({ step: 0, obj: { name: '', strasse: '', ort: '', art: 'miete', bau: 'neubau', etagen: '', proEtage: '', jahr: '' }, plans: [], photos: [], style: { linie: 'standard', moebliert: 'ja', wand: '#F4F1EA', boden: 'eiche-hell', kueche: 'weiss' }, cur: null, curPhoto: null });
+// ?neu=1 -> komplett neues Objekt anfangen (Phil 06.12.)
+try { if (new URLSearchParams(location.search).has('neu')) { localStorage.removeItem(KEY); history.replaceState(null, '', location.pathname); } } catch (e) {}
 let S = Object.assign(blank(), store.get(KEY, {}));
 const save = () => store.set(KEY, S);
 const STEPS = ['Objekt', 'Grundrisse', 'Prüfen', 'Außenfotos', 'Stil', 'Freigabe'];
