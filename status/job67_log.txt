@@ -25,3 +25,4 @@
 10:01:02 im Viewer: flur
 10:01:08 im Viewer: abstell
 10:01:16 im Viewer: balkon
+10:01:20 plan.json Kameras aktualisiert
