@@ -15,3 +15,4 @@
 17:23:28 plan.json Kameras aktualisiert
 17:23:30 ZEIGEN FERTIG
 17:23:35 Selbstkontrolle: 1 Befunde
+17:23:37   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "N 13.896", "ueberlappung_cm": 181, "hoehe_ueber_bruestung_cm": 95}
