@@ -3,3 +3,4 @@
 09:47:52 gebaut
 09:48:07 Selbstkontrolle: 4 Befunde
 09:48:09   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "kueche", "fenster": "E 1.58", "ueberlappung_cm": 101, "hoehe_ueber_bruestung_cm": 79}
+09:48:10   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "E 4.09", "ueberlappung_cm": 28, "hoehe_ueber_bruestung_cm": 95}
