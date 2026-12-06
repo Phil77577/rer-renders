@@ -1,18 +1,6 @@
 {
- "anzahl": 3,
+ "anzahl": 1,
  "fehler": [
-  {
-   "art": "Tuer blockiert",
-   "objekt": "KAT_essgruppe.001",
-   "raum": "wohnen",
-   "tuer_zu": "flur"
-  },
-  {
-   "art": "Tuer blockiert",
-   "objekt": "KAT_schrank.001",
-   "raum": "schlafen",
-   "tuer_zu": "flur"
-  },
   {
    "art": "Moebel vor Fenster",
    "objekt": "KAT_sofa3.001",
