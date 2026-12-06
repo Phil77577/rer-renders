@@ -1,15 +1,1 @@
-18:04:14 Regeln [["bett", ["E", 3.2]], ["schrank", ["S", 2.4]], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", null], ["kommode", null], ["baumregal", null], ["ausstattung_bad", [["dusche", "Ecke"], ["wanne", "ok"], ["wc", "E"], ["waschtisch", "E 0.8 m"], ["waschm", "N"]]], ["handtuch", "W"], ["ausstattung_wohnen", [["kueche", "W"]]], ["kueche", null], ["tv", "S"], ["sofa", "frei"], ["essgruppe", [11.72, 1.15]], ["sideboard", null]] | Stil ["wand", "fliese-grau", "kueche-anthrazit"]
-18:04:16 Kameras {"schlafen": [1.45, 1.8, 1.5], "kind": [4.76, 3.94, 1.5], "abstell": [6.03, 1.61, 1.5], "bad": [7.61, 3.96, 1.5], "flur": [4.11, 0.85, 1.5], "wohnen": [11.32, 2.95, 1.5], "balkon": [14.29, 5.52, 1.5]} Abstaende {"schlafen": [1.16, 0.5, 0.75], "kind": [1.5, 0.38, 0.6], "abstell": [0.42, 0.42, 0.35], "bad": [1.06, 0.45, 0.75], "flur": [9, 1.2, 0.75], "wohnen": [1.33, 1.02, 0.75]}
-18:04:18 gebaut
-18:04:32 Selbstkontrolle: 1 Befunde
-18:04:34   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "N 13.896", "ueberlappung_cm": 181, "hoehe_ueber_bruestung_cm": 95}
-18:04:59 Draufsicht fertig
-18:06:02 T3 schlafen pv fertig (39 s, Belichtung +0.62, Band 0.122->0.193)
-18:07:03 T3 kind pv fertig (40 s, Belichtung +0.40, Band 0.143->0.192)
-18:08:08 T3 abstell pv fertig (44 s, Belichtung +0.01, Band 0.188->0.190)
-18:09:04 T3 bad pv fertig (35 s, Belichtung +0.10, Band 0.178->0.189)
-18:10:00 T3 flur pv fertig (38 s, Belichtung -0.25, Band 0.224->0.192)
-18:10:48 T3 wohnen pv fertig (32 s, Belichtung +0.70, Band 0.114->0.196)
-18:11:27 T3 balkon pv fertig (23 s, Belichtung -0.06, Band 0.229->0.221)
-18:11:29 Vorschau-Zeit gesamt 388 s
-18:11:31 VORSCHAU FERTIG
+18:14:17 Regeln [["bett", ["E", 3.2]], ["schrank", ["S", 2.4]], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", null], ["kommode", null], ["baumregal", null], ["ausstattung_bad", [["dusche", "Ecke"], ["wanne", "ok"], ["wc", "E"], ["waschtisch", "E 0.8 m"], ["waschm", "E"]]], ["handtuch", "W"], ["ausstattung_wohnen", [["kueche", "W"]]], ["kueche", null], ["tv", "S"], ["sofa", "frei"], ["essgruppe", [11.72, 1.15]], ["sideboard", null]] | Stil ["wand", "fliese-grau", "kueche-anthrazit"]
