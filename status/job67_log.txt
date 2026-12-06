@@ -17,3 +17,4 @@
 14:27:00 im Viewer: bad
 14:27:06 im Viewer: wohnen
 14:27:13 im Viewer: balkon
+14:27:17 plan.json Kameras aktualisiert
