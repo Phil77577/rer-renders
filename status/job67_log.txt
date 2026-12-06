@@ -1,5 +1,1 @@
-13:37:42 Regeln [["bett", ["N", 2.2]], ["schrank", ["E", 1.8]], ["schuhschrank", "E"], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "S"], ["waschtisch", "S 0.9 m"], ["waschm", "S"]]], ["handtuch", "N"], ["ausstattung_wohnen", [["kueche", "N"]]], ["kueche", null], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", null, [[6.68, 1.85, 7.08, 3.65], [3.48, 1.65, 7.08, 3.85], [1.77, 1.18, 3.67, 1.58]], [[1.52, 3.65, 4.41, 4.32]], [1.46, 1.18, 7.08, 4.32]], ["sideboard", null]] | Stil ["wand", "fliese-grau", "kueche-grau"]
-13:37:45 Kameras {"schlafen": [2.15, 7.03, 1.5], "flur": [6.23, 6.39, 1.5], "bad": [3.06, 5.76, 1.5], "wohnen": [4.26, 2.38, 1.5], "balkon": [2.49, -0.32, 1.5]} Abstaende {"schlafen": [1.56, 0.48, 0.75], "flur": [0.91, 0.47, 0.75], "bad": [0.81, 0.66, 0.75], "wohnen": [1.27, 2.03, 0.75]}
-13:37:47 gebaut
-13:37:58 Selbstkontrolle: 0 Befunde
-13:38:21 Draufsicht fertig
+13:39:41 Regeln [["bett", ["N", 2.2]], ["schrank", ["E", 1.8]], ["schuhschrank", "E"], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "S"], ["waschtisch", "S 0.9 m"], ["waschm", "S"]]], ["handtuch", "N"], ["ausstattung_wohnen", [["kueche", "N"]]], ["kueche", null], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", [2.31, 2.43]], ["sideboard", null]] | Stil ["wand", "fliese-grau", "kueche-grau"]
