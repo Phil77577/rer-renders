@@ -1,6 +1,14 @@
 {
- "anzahl": 3,
+ "anzahl": 4,
  "fehler": [
+  {
+   "art": "Moebel vor Fenster",
+   "objekt": "KAT_essgruppe.001",
+   "raum": "kueche",
+   "fenster": "E 1.58",
+   "ueberlappung_cm": 101,
+   "hoehe_ueber_bruestung_cm": 79
+  },
   {
    "art": "Moebel vor Fenster",
    "objekt": "KAT_sofa3.001",
