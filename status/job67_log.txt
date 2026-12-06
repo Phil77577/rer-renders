@@ -7,3 +7,4 @@
 17:34:31 T3 bad pv fertig (41 s, Belichtung +1.62, Band 0.054->0.216)
 17:34:33 Vorschau-Zeit gesamt 67 s
 17:34:35 VORSCHAU FERTIG
+17:34:47 im Viewer: bad
