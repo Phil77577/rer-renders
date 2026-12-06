@@ -9,3 +9,4 @@
 17:34:35 VORSCHAU FERTIG
 17:34:47 im Viewer: bad
 17:34:51 plan.json Kameras aktualisiert
+17:34:53 ZEIGEN FERTIG
