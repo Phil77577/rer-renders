@@ -11,3 +11,4 @@
 13:52:51 T2 wohnen pv fertig (27 s, Belichtung +0.47, Band 0.135->0.193)
 13:53:22 T2 balkon pv fertig (19 s, Belichtung -0.01, Band 0.222->0.220)
 13:53:24 Vorschau-Zeit gesamt 210 s
+13:53:26 VORSCHAU FERTIG
