@@ -22,3 +22,4 @@
 17:27:16 T3 abstell pv fertig (44 s, Belichtung -0.02, Band 0.192->0.190)
 17:28:10 T3 bad pv fertig (35 s, Belichtung +0.11, Band 0.177->0.190)
 17:29:06 T3 flur pv fertig (39 s, Belichtung -0.29, Band 0.230->0.192)
+17:29:55 T3 wohnen pv fertig (32 s, Belichtung +0.66, Band 0.117->0.195)
