@@ -1,5 +1,5 @@
 {
- "anzahl": 4,
+ "anzahl": 3,
  "fehler": [
   {
    "art": "Moebel vor Fenster",
@@ -16,12 +16,6 @@
    "fenster": "S 1.31",
    "ueberlappung_cm": 37,
    "hoehe_ueber_bruestung_cm": 62
-  },
-  {
-   "art": "Tuer blockiert",
-   "objekt": "NEU_dusche.001",
-   "raum": "bad",
-   "tuer_zu": "flur"
   },
   {
    "art": "Moebel vor Fenster",
