@@ -27,3 +27,4 @@
 17:30:36 Vorschau-Zeit gesamt 390 s
 17:30:38 VORSCHAU FERTIG
 17:30:49 im Viewer: schlafen
+17:30:55 im Viewer: kind
