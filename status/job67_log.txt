@@ -4,3 +4,4 @@
 18:04:32 Selbstkontrolle: 1 Befunde
 18:04:34   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "N 13.896", "ueberlappung_cm": 181, "hoehe_ueber_bruestung_cm": 95}
 18:04:59 Draufsicht fertig
+18:06:02 T3 schlafen pv fertig (39 s, Belichtung +0.62, Band 0.122->0.193)
