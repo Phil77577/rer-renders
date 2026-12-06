@@ -6,3 +6,4 @@
 17:40:04 Draufsicht fertig
 17:41:08 T3 bad pv fertig (40 s, Belichtung +1.63, Band 0.054->0.215)
 17:41:10 Vorschau-Zeit gesamt 64 s
+17:41:12 VORSCHAU FERTIG
