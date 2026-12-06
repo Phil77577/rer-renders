@@ -11,3 +11,4 @@
 09:55:29 T1 kueche pv fertig (30 s, Belichtung +1.04, Band 0.086->0.204)
 09:56:17 T1 schlafen pv fertig (30 s, Belichtung +1.18, Band 0.078->0.205)
 09:57:07 T1 kind pv fertig (33 s, Belichtung +0.85, Band 0.101->0.198)
+09:57:58 T1 bad pv fertig (32 s, Belichtung -0.35, Band 0.237->0.194)
