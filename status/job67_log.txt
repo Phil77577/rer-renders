@@ -8,3 +8,4 @@
 16:22:38 T2 bad pv fertig (42 s, Belichtung -0.47, Band 0.254->0.196)
 16:22:40 Vorschau-Zeit gesamt 66 s
 16:22:42 VORSCHAU FERTIG
+16:23:08 im Viewer: bad
