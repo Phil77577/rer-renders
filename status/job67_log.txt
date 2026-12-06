@@ -1,11 +1,1 @@
-09:45:01 T1 schlafen pv fertig (36 s, Belichtung +1.18, Band 0.078->0.205)
-09:45:03 Vorschau-Zeit gesamt 169 s
-09:45:05 VORSCHAU FERTIG
-09:45:48 Regeln [["bett", ["W", 8.68]], ["schrank", ["N", 1.8]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", "in Kueche"], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", "E"], ["baumregal", "W"], ["ausstattung_bad", [["dusche", "Ecke"], ["wanne", "ok"], ["wc", "E"], ["waschtisch", "E 0.9 m"], ["waschm", "E"]]], ["handtuch", "W"], ["kueche_raum", "W"], ["essgruppe_ziel", [6.93, 1.32], [[4.88, 0.06, 5.55, 2.59]], [[5.58, 2.09, 6.68, 3.19], [7.4, 0.73, 8.3, 2.43], [5.59, 1.84, 6.67, 2.64], [7.9, 0.73, 8.3, 2.43]], [4.88, 0.01, 8.3, 2.64]], ["essgruppe_kueche", null], ["schuhschrank", null]] | Stil ["wand", "fliese-grau", "kueche-weiss"]
-09:45:51 Kameras {"schlafen": [8.66, 7.88, 1.5], "abstell": [2.9, 6.54, 1.5], "wohnen": [7.18, 4.88, 1.5], "kind": [0.8, 3.3, 1.5], "bad": [3.6, 1.05, 1.5], "kueche": [6.88, 1.31, 1.5], "flur": [0.8, 5.27, 1.5], "balkon": [10.51, 2.38, 1.5]} Abstaende {"schlafen": [1.29, 1.17, 0.75], "abstell": null, "wohnen": [2.13, 1.21, 0.75], "kind": "fest", "bad": "fest", "kueche": [1.33, 1.42, 0.75], "flur": [0.75, 2.76, 0.75]}
-09:45:52 gebaut
-09:46:07 Selbstkontrolle: 3 Befunde
-09:46:08   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "E 4.09", "ueberlappung_cm": 28, "hoehe_ueber_bruestung_cm": 95}
-09:46:10   - {"art": "Moebel vor Fenster", "objekt": "NEU_bett_kind2.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 37, "hoehe_ueber_bruestung_cm": 62}
-09:46:13   - {"art": "Moebel vor Fenster", "objekt": "NEU_schreibtisch_kind.001", "raum": "kind", "fenster": "S 1.31", "ueberlappung_cm": 57, "hoehe_ueber_bruestung_cm": 80}
-09:46:38 DRAUFSICHT FERTIG
+09:47:48 Regeln [["bett", ["W", 8.68]], ["schrank", ["N", 1.8]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", "in Kueche"], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", "E"], ["baumregal", "W"], ["ausstattung_bad", [["dusche", "Ecke"], ["wanne", "ok"], ["wc", "E"], ["waschtisch", "E 0.9 m"], ["waschm", "E"]]], ["handtuch", "W"], ["kueche_raum", "W"], ["essgruppe_ziel", [7.03, 1.32], [[4.88, 0.06, 5.55, 2.59]], [[5.58, 2.09, 6.68, 3.19], [5.59, 1.84, 6.67, 2.64], [7.9, 0.73, 8.3, 2.43]], [4.88, 0.01, 8.3, 2.64]], ["essgruppe_kueche", [7.03, 0.96]], ["schuhschrank", null]] | Stil ["wand", "fliese-grau", "kueche-weiss"]
