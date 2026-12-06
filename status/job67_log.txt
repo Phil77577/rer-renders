@@ -11,3 +11,4 @@
 18:10:00 T3 flur pv fertig (38 s, Belichtung -0.25, Band 0.224->0.192)
 18:10:48 T3 wohnen pv fertig (32 s, Belichtung +0.70, Band 0.114->0.196)
 18:11:27 T3 balkon pv fertig (23 s, Belichtung -0.06, Band 0.229->0.221)
+18:11:29 Vorschau-Zeit gesamt 388 s
