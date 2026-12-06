@@ -4,3 +4,4 @@
 13:22:54 Selbstkontrolle: 3 Befunde
 13:22:56   - {"art": "Tuer blockiert", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "tuer_zu": "flur"}
 13:22:58   - {"art": "Tuer blockiert", "objekt": "KAT_schrank.001", "raum": "schlafen", "tuer_zu": "flur"}
+13:22:59   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "S 2.72", "ueberlappung_cm": 27, "hoehe_ueber_bruestung_cm": 95}
