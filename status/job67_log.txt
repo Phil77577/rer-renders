@@ -6,3 +6,4 @@
 16:21:02   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "fenster": "S 2.72", "ueberlappung_cm": 132, "hoehe_ueber_bruestung_cm": 79}
 16:21:32 Draufsicht fertig
 16:22:38 T2 bad pv fertig (42 s, Belichtung -0.47, Band 0.254->0.196)
+16:22:40 Vorschau-Zeit gesamt 66 s
