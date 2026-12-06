@@ -26,3 +26,4 @@
 17:30:35 T3 balkon pv fertig (23 s, Belichtung -0.05, Band 0.228->0.221)
 17:30:36 Vorschau-Zeit gesamt 390 s
 17:30:38 VORSCHAU FERTIG
+17:30:49 im Viewer: schlafen
