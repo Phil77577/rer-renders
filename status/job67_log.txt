@@ -9,3 +9,4 @@
 09:53:49 Draufsicht fertig
 09:54:42 T1 wohnen pv fertig (31 s, Belichtung +0.79, Band 0.105->0.198)
 09:55:29 T1 kueche pv fertig (30 s, Belichtung +1.04, Band 0.086->0.204)
+09:56:17 T1 schlafen pv fertig (30 s, Belichtung +1.18, Band 0.078->0.205)
