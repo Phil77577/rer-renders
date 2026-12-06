@@ -7,3 +7,4 @@
 14:22:45 DRAUFSICHT FERTIG
 14:23:59 T2 schlafen pv fertig (30 s, Belichtung +0.39, Band 0.143->0.192)
 14:24:42 T2 flur pv fertig (30 s, Belichtung +0.36, Band 0.147->0.192)
+14:25:24 T2 bad pv fertig (29 s, Belichtung -0.46, Band 0.254->0.196)
