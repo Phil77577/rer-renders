@@ -2,3 +2,4 @@
 17:06:18 Kameras {"schlafen": [1.45, 1.8, 1.5], "kind": [4.01, 2.6, 1.5], "abstell": [6.03, 1.61, 1.5], "bad": [7.61, 3.96, 1.5], "flur": [4.11, 0.85, 1.5], "wohnen": [11.32, 1.75, 1.5], "balkon": [14.29, 5.52, 1.5]} Abstaende {"schlafen": [1.16, 0.5, 0.75], "kind": [1.32, 0.49, 0.75], "abstell": [0.42, 0.42, 0.35], "bad": [1.06, 0.45, 0.75], "flur": [9, 1.2, 0.75], "wohnen": [1.33, 0.99, 0.75]}
 17:06:20 gebaut
 17:06:35 Selbstkontrolle: 1 Befunde
+17:06:36   - {"art": "Tuer blockiert", "objekt": "KAT_tvschrank.001", "raum": "wohnen", "tuer_zu": "flur"}
