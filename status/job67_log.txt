@@ -1,3 +1,4 @@
 09:45:01 T1 schlafen pv fertig (36 s, Belichtung +1.18, Band 0.078->0.205)
 09:45:03 Vorschau-Zeit gesamt 169 s
 09:45:05 VORSCHAU FERTIG
+09:45:48 Regeln [["bett", ["W", 8.68]], ["schrank", ["N", 1.8]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", "in Kueche"], ["kinderbett", "E"], ["schreibtisch", "W"], ["kommode", "E"], ["baumregal", "W"], ["ausstattung_bad", [["dusche", "Ecke"], ["wanne", "ok"], ["wc", "E"], ["waschtisch", "E 0.9 m"], ["waschm", "E"]]], ["handtuch", "W"], ["kueche_raum", "W"], ["essgruppe_ziel", [6.93, 1.32], [[4.88, 0.06, 5.55, 2.59]], [[5.58, 2.09, 6.68, 3.19], [7.4, 0.73, 8.3, 2.43], [5.59, 1.84, 6.67, 2.64], [7.9, 0.73, 8.3, 2.43]], [4.88, 0.01, 8.3, 2.64]], ["essgruppe_kueche", null], ["schuhschrank", null]] | Stil ["wand", "fliese-grau", "kueche-weiss"]
