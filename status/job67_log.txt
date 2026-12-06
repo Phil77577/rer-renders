@@ -3,3 +3,4 @@
 17:06:20 gebaut
 17:06:35 Selbstkontrolle: 1 Befunde
 17:06:36   - {"art": "Tuer blockiert", "objekt": "KAT_tvschrank.001", "raum": "wohnen", "tuer_zu": "flur"}
+17:07:05 DRAUFSICHT FERTIG
