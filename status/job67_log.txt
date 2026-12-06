@@ -5,3 +5,4 @@
 18:14:37   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "N 13.896", "ueberlappung_cm": 181, "hoehe_ueber_bruestung_cm": 95}
 18:15:02 Draufsicht fertig
 18:16:09 T3 bad pv fertig (41 s, Belichtung +0.14, Band 0.172->0.189)
+18:16:10 Vorschau-Zeit gesamt 66 s
