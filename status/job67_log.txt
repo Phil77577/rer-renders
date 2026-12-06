@@ -6,3 +6,4 @@
 14:22:21   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "fenster": "S 2.72", "ueberlappung_cm": 132, "hoehe_ueber_bruestung_cm": 79}
 14:22:45 DRAUFSICHT FERTIG
 14:23:59 T2 schlafen pv fertig (30 s, Belichtung +0.39, Band 0.143->0.192)
+14:24:42 T2 flur pv fertig (30 s, Belichtung +0.36, Band 0.147->0.192)
