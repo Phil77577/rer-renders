@@ -3,3 +3,4 @@
 17:36:05 gebaut
 17:36:20 Selbstkontrolle: 1 Befunde
 17:36:22   - {"art": "Moebel vor Fenster", "objekt": "KAT_sofa3.001", "raum": "wohnen", "fenster": "N 13.896", "ueberlappung_cm": 181, "hoehe_ueber_bruestung_cm": 95}
+17:36:46 Draufsicht fertig
