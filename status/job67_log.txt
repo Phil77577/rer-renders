@@ -6,3 +6,4 @@
 17:15:40 DRAUFSICHT FERTIG
 17:17:00 T3 schlafen pv fertig (42 s, Belichtung +0.62, Band 0.122->0.193)
 17:18:06 T3 kind pv fertig (42 s, Belichtung +0.10, Band 0.178->0.189)
+17:19:06 T3 abstell pv fertig (41 s, Belichtung +0.01, Band 0.189->0.190)
