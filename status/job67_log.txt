@@ -14,3 +14,4 @@
 13:47:52 im Viewer: wohnen
 13:47:59 im Viewer: balkon
 13:48:02 plan.json Kameras aktualisiert
+13:48:04 ZEIGEN FERTIG
