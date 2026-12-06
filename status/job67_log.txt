@@ -1,17 +1,1 @@
-13:45:44 Regeln [["bett", ["N", 2.2]], ["schrank", ["E", 1.8]], ["schuhschrank", "E"], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "S"], ["waschtisch", "S 0.8 m"], ["waschm", "S"]]], ["handtuch", "N"], ["ausstattung_wohnen", [["kueche", "N"]]], ["kueche", null], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", [2.31, 2.43]], ["sideboard", null]] | Stil ["wand", "fliese-grau", "kueche-grau"]
-13:45:46 Kameras {"schlafen": [2.15, 7.03, 1.5], "flur": [6.23, 6.39, 1.5], "bad": [3.06, 5.76, 1.5], "wohnen": [4.26, 2.38, 1.5], "balkon": [2.49, -0.32, 1.5]} Abstaende {"schlafen": [1.56, 0.48, 0.75], "flur": [0.91, 0.47, 0.75], "bad": [0.81, 0.66, 0.75], "wohnen": [1.27, 1.17, 0.75]}
-13:45:48 gebaut
-13:45:59 Selbstkontrolle: 2 Befunde
-13:46:00   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "fenster": "W 2.92", "ueberlappung_cm": 84, "hoehe_ueber_bruestung_cm": 79}
-13:46:02   - {"art": "Moebel vor Fenster", "objekt": "KAT_essgruppe.001", "raum": "wohnen", "fenster": "S 2.72", "ueberlappung_cm": 132, "hoehe_ueber_bruestung_cm": 79}
-13:46:26 Draufsicht fertig
-13:47:18 T2 bad pv fertig (30 s, Belichtung -0.33, Band 0.234->0.193)
-13:47:19 Vorschau-Zeit gesamt 51 s
-13:47:21 VORSCHAU FERTIG
-13:47:33 im Viewer: schlafen
-13:47:39 im Viewer: flur
-13:47:46 im Viewer: bad
-13:47:52 im Viewer: wohnen
-13:47:59 im Viewer: balkon
-13:48:02 plan.json Kameras aktualisiert
-13:48:04 ZEIGEN FERTIG
+13:49:03 Regeln [["bett", ["N", 2.2]], ["schrank", ["E", 1.8]], ["schuhschrank", "E"], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "S"], ["waschtisch", "S 0.8 m"], ["waschm", "S"]]], ["handtuch", "N"], ["ausstattung_wohnen", [["kueche", "N"]]], ["kueche", null], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", [2.31, 2.43]], ["sideboard", null]] | Stil ["wand", "fliese-grau", "kueche-grau"]
