@@ -14,3 +14,4 @@
 13:53:26 VORSCHAU FERTIG
 13:53:36 im Viewer: schlafen
 13:53:42 im Viewer: flur
+13:53:48 im Viewer: bad
