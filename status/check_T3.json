@@ -1,0 +1,11 @@
+{
+ "anzahl": 1,
+ "fehler": [
+  {
+   "art": "Tuer blockiert",
+   "objekt": "KAT_tvschrank.001",
+   "raum": "wohnen",
+   "tuer_zu": "flur"
+  }
+ ]
+}
