@@ -17,3 +17,4 @@
 23:12:40 im Viewer: bad
 23:12:46 im Viewer: flur
 23:12:52 im Viewer: wohnen
+23:12:58 im Viewer: balkon
