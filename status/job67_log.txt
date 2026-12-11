@@ -12,3 +12,4 @@
 23:12:14 T4 balkon pv fertig (20 s, Belichtung -0.48, Band 0.291->0.231)
 23:12:16 Vorschau-Zeit gesamt 275 s
 23:12:18 VORSCHAU FERTIG
+23:12:28 im Viewer: schlafen
