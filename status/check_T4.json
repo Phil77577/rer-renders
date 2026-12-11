@@ -1,0 +1,22 @@
+{
+ "anzahl": 2,
+ "fehler": [
+  {
+   "art": "Boden fehlt",
+   "wo": "Laibung Fenstertuer wohnen W",
+   "punkte": 34,
+   "bereich": [
+    1.2,
+    8.25,
+    1.2,
+    9.24
+   ]
+  },
+  {
+   "art": "Tuer blockiert",
+   "objekt": "NEU_dusche.001",
+   "raum": "bad",
+   "tuer_zu": "flur"
+  }
+ ]
+}
