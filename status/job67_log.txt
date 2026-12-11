@@ -13,3 +13,4 @@
 23:12:16 Vorschau-Zeit gesamt 275 s
 23:12:18 VORSCHAU FERTIG
 23:12:28 im Viewer: schlafen
+23:12:34 im Viewer: abstell
