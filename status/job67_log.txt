@@ -4,3 +4,4 @@
 23:07:13 Selbstkontrolle: 1 Befunde
 23:07:15   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 34, "bereich": [1.2, 8.25, 1.2, 9.24]}
 23:07:39 Draufsicht fertig
+23:08:31 T4 schlafen pv fertig (34 s, Belichtung +1.12, Band 0.083->0.200)
