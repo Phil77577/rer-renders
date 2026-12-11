@@ -3,3 +3,4 @@
 23:04:10 gebaut
 23:04:21 Selbstkontrolle: 2 Befunde
 23:04:23   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 34, "bereich": [1.2, 8.25, 1.2, 9.24]}
+23:04:25   - {"art": "Tuer blockiert", "objekt": "NEU_dusche.001", "raum": "bad", "tuer_zu": "flur"}
