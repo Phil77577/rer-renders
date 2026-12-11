@@ -8,3 +8,4 @@
 23:09:24 T4 abstell pv fertig (38 s, Belichtung +0.56, Band 0.126->0.195)
 23:10:15 T4 bad pv fertig (35 s, Belichtung -0.12, Band 0.205->0.191)
 23:11:02 T4 flur pv fertig (32 s, Belichtung +0.40, Band 0.142->0.192)
+23:11:42 T4 wohnen pv fertig (27 s, Belichtung +1.75, Band 0.050->0.216)
