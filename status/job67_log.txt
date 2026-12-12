@@ -9,3 +9,4 @@
 12:58:57 T4 bad pv fertig (36 s, Belichtung -0.15, Band 0.210->0.191)
 12:59:46 T4 abstell pv fertig (34 s, Belichtung -0.18, Band 0.213->0.192)
 12:59:48 Vorschau-Zeit gesamt 200 s
+12:59:49 VORSCHAU FERTIG
