@@ -6,3 +6,4 @@
 12:56:26 Draufsicht fertig
 12:57:18 T4 wohnen pv fertig (31 s, Belichtung +1.68, Band 0.053->0.214)
 12:58:05 T4 schlafen pv fertig (34 s, Belichtung +1.08, Band 0.086->0.199)
+12:58:57 T4 bad pv fertig (36 s, Belichtung -0.15, Band 0.210->0.191)
