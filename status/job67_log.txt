@@ -6,3 +6,4 @@
 13:12:20 Draufsicht fertig
 13:13:12 T4 wohnen pv fertig (32 s, Belichtung +1.67, Band 0.053->0.214)
 13:13:14 Vorschau-Zeit gesamt 52 s
+13:13:16 VORSCHAU FERTIG
