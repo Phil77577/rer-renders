@@ -2,3 +2,4 @@
 13:11:41 Kameras {"schlafen": [0.75, 1.0, 1.5], "abstell": [4.71, 0.65, 1.5], "bad": [3.45, 3.62, 1.5], "flur": [6.16, 1.75, 1.5], "wohnen": [4.15, 7.15, 1.5], "balkon": [3.32, 10.47, 1.5]} Abstaende {"schlafen": [1.34, 0.45, 0.75], "abstell": [0.95, 9, 0.75], "bad": [0.93, 0.78, 0.75], "flur": [1.32, 9, 0.75], "wohnen": [1.28, 2.05, 0.75]}
 13:11:43 gebaut
 13:11:53 Selbstkontrolle: 1 Befunde
+13:11:55   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 34, "bereich": [1.2, 8.25, 1.2, 9.24]}
