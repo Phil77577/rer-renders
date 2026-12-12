@@ -5,3 +5,4 @@
 12:06:36   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 34, "bereich": [1.2, 8.25, 1.2, 9.24]}
 12:07:03 Draufsicht fertig
 12:07:55 T4 wohnen pv fertig (31 s, Belichtung +1.68, Band 0.053->0.214)
+12:08:32 T4 balkon pv fertig (24 s, Belichtung -0.73, Band 0.332->0.242)
