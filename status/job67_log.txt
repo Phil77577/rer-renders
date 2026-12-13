@@ -18,3 +18,4 @@
 12:00:49 im Viewer: flur
 12:00:56 im Viewer: schlafen
 12:01:01 im Viewer: abstell
+12:01:07 im Viewer: balkon
