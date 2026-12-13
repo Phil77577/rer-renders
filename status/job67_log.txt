@@ -4,3 +4,4 @@
 11:53:30 Selbstkontrolle: 3 Befunde
 11:53:32   - {"art": "Boden fehlt", "wo": "Balkon 0 zur Fassade O", "punkte": 50, "bereich": [3.32, 8.38, 3.36, 9.33]}
 11:53:34   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 306, "bereich": [1.19, 8.1, 1.44, 9.33]}
+11:53:36   - {"art": "Moebel in Wand", "objekt": "NEU_dusche.001", "raum": "bad", "max_cm": 5.1, "box": [4.5, 4.12, 0.0, 5.5, 5.09, 2.09]}
