@@ -1,17 +1,6 @@
 {
- "anzahl": 3,
+ "anzahl": 2,
  "fehler": [
-  {
-   "art": "Boden fehlt",
-   "wo": "Balkon 0 zur Fassade O",
-   "punkte": 50,
-   "bereich": [
-    3.32,
-    8.38,
-    3.36,
-    9.33
-   ]
-  },
   {
    "art": "Boden fehlt",
    "wo": "Laibung Fenstertuer wohnen W",
