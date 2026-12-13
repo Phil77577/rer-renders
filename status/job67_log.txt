@@ -1,16 +1,1 @@
-01:00:34 Regeln [["ausstattung_wohnen", [["kueche", "S"]]], ["kueche", null], ["sofa_dbg", [3.1, 5.48, 4.05, 7.77], [[1.5570000410079956, 5.194999694824219, 4.452000141143799, 5.864999771118164]], [[4.343, 9.331]], [[1.497, 5.195, 6.784, 8.052], [3.697, 8.052, 6.784, 9.381], [5.516, 4.293, 6.784, 5.195]], 6.623500108718872], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", null, [[6.38, 5.72, 6.78, 7.52], [3.18, 5.52, 6.78, 7.72], [1.5, 7.65, 3.56, 8.05]], [[1.56, 5.19, 4.45, 5.86]], [1.497, 5.195, 6.784, 8.052]], ["sideboard", null], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "E"], ["waschtisch", "N 0.8 m"], ["waschm", "N"]]], ["handtuch", "S"], ["bett", ["S", 2.1]], ["schrank", ["N", 1.2]], ["abstell", "leer"]] | Stil ["wand", "eiche-dunkel", "kueche-anthrazit"]
-01:00:36 Kameras {"wohnen": [4.15, 7.14, 1.5], "bad": [2.4, 3.62, 1.5], "flur": [6.17, 2.1, 1.5], "schlafen": [0.75, 1.0, 1.5], "abstell": [4.56, 0.7, 1.5], "balkon": [2.38, 9.63, 1.5]} Abstaende {"wohnen": [1.28, 2.06, 0.75], "bad": [0.93, 0.81, 0.75], "flur": [2.02, 9, 0.75], "schlafen": [1.34, 0.45, 0.75], "abstell": [1.1, 9, 0.75]}
-01:00:37 gebaut
-01:00:49 Selbstkontrolle: 3 Befunde
-01:00:53   - {"art": "Boden fehlt", "wo": "Balkon 0 zur Fassade O", "punkte": 50, "bereich": [3.32, 8.38, 3.36, 9.33]}
-01:00:54   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 306, "bereich": [1.19, 8.1, 1.44, 9.33]}
-01:01:00   - {"art": "Moebel in Wand", "objekt": "NEU_dusche.001", "raum": "bad", "max_cm": 5.1, "box": [4.5, 4.12, 0.0, 5.5, 5.09, 2.09]}
-01:18:16 Draufsicht fertig
-01:53:11 T4A wohnen pv fertig (1088 s, Belichtung +1.70, Band 0.052->0.214)
-03:02:05 T4A bad pv fertig (2189 s, Belichtung -0.36, Band 0.239->0.194)
-04:57:04 T4A flur pv fertig (5030 s, Belichtung +0.15, Band 0.172->0.189)
-10:13:04 T4A schlafen pv fertig (2731 s, Belichtung +1.07, Band 0.087->0.199)
-11:14:25 T4A abstell pv fertig (3658 s, Belichtung -0.34, Band 0.238->0.192)
-11:15:12 T4A balkon pv fertig (26 s, Belichtung -0.25, Band 0.257->0.225)
-11:15:13 Vorschau-Zeit gesamt 35815 s
-11:15:15 VORSCHAU FERTIG
+11:53:16 Regeln [["ausstattung_wohnen", [["kueche", "S"]]], ["kueche", null], ["sofa_dbg", [3.1, 5.48, 4.05, 7.77], [[1.5570000410079956, 5.194999694824219, 4.452000141143799, 5.864999771118164]], [[4.343, 9.331]], [[1.497, 5.195, 6.784, 8.052], [3.697, 8.052, 6.784, 9.381], [5.516, 4.293, 6.784, 5.195]], 6.623500108718872], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", null, [[6.38, 5.72, 6.78, 7.52], [3.18, 5.52, 6.78, 7.72], [1.5, 7.65, 3.56, 8.05]], [[1.56, 5.19, 4.45, 5.86]], [1.497, 5.195, 6.784, 8.052]], ["sideboard", null], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "E"], ["waschtisch", "N 0.8 m"], ["waschm", "N"]]], ["handtuch", "S"], ["bett", ["S", 2.1]], ["schrank", ["N", 1.2]], ["abstell", "leer"]] | Stil ["wand", "eiche-dunkel", "kueche-anthrazit"]
