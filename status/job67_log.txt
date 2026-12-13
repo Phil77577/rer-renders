@@ -3,3 +3,4 @@
 11:53:19 gebaut
 11:53:30 Selbstkontrolle: 3 Befunde
 11:53:32   - {"art": "Boden fehlt", "wo": "Balkon 0 zur Fassade O", "punkte": 50, "bereich": [3.32, 8.38, 3.36, 9.33]}
+11:53:34   - {"art": "Boden fehlt", "wo": "Laibung Fenstertuer wohnen W", "punkte": 306, "bereich": [1.19, 8.1, 1.44, 9.33]}
