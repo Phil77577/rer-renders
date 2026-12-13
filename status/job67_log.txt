@@ -1,8 +1,1 @@
-13:14:13 im Viewer: schlafen
-13:14:19 im Viewer: abstell
-13:14:25 im Viewer: bad
-13:14:32 im Viewer: flur
-13:14:38 im Viewer: wohnen
-13:14:44 im Viewer: balkon
-13:14:47 plan.json Kameras aktualisiert
-13:14:49 ZEIGEN FERTIG
+01:00:34 Regeln [["ausstattung_wohnen", [["kueche", "S"]]], ["kueche", null], ["sofa_dbg", [3.1, 5.48, 4.05, 7.77], [[1.5570000410079956, 5.194999694824219, 4.452000141143799, 5.864999771118164]], [[4.343, 9.331]], [[1.497, 5.195, 6.784, 8.052], [3.697, 8.052, 6.784, 9.381], [5.516, 4.293, 6.784, 5.195]], 6.623500108718872], ["sofa", "weggelassen \u2013 zu lang fuer den Raum"], ["tv", "E"], ["essgruppe", null, [[6.38, 5.72, 6.78, 7.52], [3.18, 5.52, 6.78, 7.72], [1.5, 7.65, 3.56, 8.05]], [[1.56, 5.19, 4.45, 5.86]], [1.497, 5.195, 6.784, 8.052]], ["sideboard", null], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "E"], ["waschtisch", "N 0.8 m"], ["waschm", "N"]]], ["handtuch", "S"], ["bett", ["S", 2.1]], ["schrank", ["N", 1.2]], ["abstell", "leer"]] | Stil ["wand", "eiche-dunkel", "kueche-anthrazit"]
