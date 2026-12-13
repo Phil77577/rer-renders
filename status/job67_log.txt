@@ -11,3 +11,4 @@
 04:57:04 T4A flur pv fertig (5030 s, Belichtung +0.15, Band 0.172->0.189)
 10:13:04 T4A schlafen pv fertig (2731 s, Belichtung +1.07, Band 0.087->0.199)
 11:14:25 T4A abstell pv fertig (3658 s, Belichtung -0.34, Band 0.238->0.192)
+11:15:12 T4A balkon pv fertig (26 s, Belichtung -0.25, Band 0.257->0.225)
