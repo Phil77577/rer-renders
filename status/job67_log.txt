@@ -10,3 +10,4 @@
 12:04:26 Vorschau-Zeit gesamt 88 s
 12:04:27 VORSCHAU FERTIG
 12:04:38 im Viewer: wohnen
+12:04:44 im Viewer: bad
