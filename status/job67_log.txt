@@ -7,3 +7,4 @@
 12:02:55 Draufsicht fertig
 12:03:46 T4A wohnen pv fertig (31 s, Belichtung +1.70, Band 0.052->0.214)
 12:04:24 T4A balkon pv fertig (24 s, Belichtung -0.22, Band 0.252->0.224)
+12:04:26 Vorschau-Zeit gesamt 88 s
