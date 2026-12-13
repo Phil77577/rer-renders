@@ -7,3 +7,4 @@
 11:55:50 Draufsicht fertig
 11:56:40 T4A wohnen pv fertig (31 s, Belichtung +1.70, Band 0.052->0.214)
 11:57:28 T4A bad pv fertig (34 s, Belichtung -0.36, Band 0.239->0.194)
+11:58:17 T4A flur pv fertig (34 s, Belichtung +0.14, Band 0.172->0.189)
