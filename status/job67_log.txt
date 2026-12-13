@@ -17,3 +17,4 @@
 12:00:43 im Viewer: bad
 12:00:49 im Viewer: flur
 12:00:56 im Viewer: schlafen
+12:01:01 im Viewer: abstell
