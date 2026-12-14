@@ -1,3 +1,4 @@
 18:09:50 Regeln [["ausstattung_wohnen", [["kueche", "N"], ["kueche", "W"]]], ["kueche", null], ["tv", "N"], ["sofa", "frei"], ["essgruppe", [5.42, 1.05]], ["sideboard", null], ["ausstattung_bad", [["wanne", "ok"], ["wc", "W"], ["waschtisch", "S 0.8 m"]]], ["handtuch", null], ["bett", ["E", 2.45]], ["schrank", ["N", 2.4]]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
 18:09:52 Kameras {"wohnen": [4.27, 3.13, 1.5], "bad": [0.9, 3.86, 1.5], "schlafen": [7.57, 2.4, 1.5]} Abstaende {"wohnen": [1.66, 1.01, 0.75], "bad": [0.36, 0.25, 0.35], "schlafen": [1.82, 0.46, 0.75]}
 18:09:54 gebaut
+18:10:01 Selbstkontrolle: 23 Befunde
