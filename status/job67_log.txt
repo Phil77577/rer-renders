@@ -22,3 +22,4 @@
 18:00:06   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [5.2, 5.2, 0.2], "strahlen": 25}
 18:00:08   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [5.1, 5.2, 0.0], "strahlen": 24}
 18:00:11   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [5.4, 5.2, 0.2], "strahlen": 24}
+18:00:13   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [4.9, 5.2, 0.2], "strahlen": 24}
