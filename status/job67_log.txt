@@ -25,3 +25,4 @@
 18:10:47   - {"art": "Moebel in Wand", "objekt": "KAT_kueche.001", "raum": "wohnen", "max_cm": 49.5, "box": [-0.5, 2.19, 0.0, 2.39, 2.86, 2.3]}
 18:10:49   - {"art": "Moebel in Wand", "objekt": "KAT_kueche.002", "raum": "wohnen", "max_cm": 28.0, "box": [0.0, -0.28, 0.0, 0.67, 2.62, 2.3]}
 18:10:50   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
+18:11:10 Draufsicht fertig
