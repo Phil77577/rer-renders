@@ -1,0 +1,3119 @@
+{
+ "anzahl": 311,
+ "fehler": [
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.2
+   ],
+   "strahlen": 43
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.2
+   ],
+   "strahlen": 43
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.2
+   ],
+   "strahlen": 39
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.0
+   ],
+   "strahlen": 37
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.2
+   ],
+   "strahlen": 33
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.2
+   ],
+   "strahlen": 32
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.2
+   ],
+   "strahlen": 32
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.0
+   ],
+   "strahlen": 32
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.2
+   ],
+   "strahlen": 31
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.2
+   ],
+   "strahlen": 29
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.0
+   ],
+   "strahlen": 28
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.2
+   ],
+   "strahlen": 28
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.2
+   ],
+   "strahlen": 27
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.0
+   ],
+   "strahlen": 27
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.0
+   ],
+   "strahlen": 27
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.0
+   ],
+   "strahlen": 25
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.2
+   ],
+   "strahlen": 25
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.2
+   ],
+   "strahlen": 25
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.0
+   ],
+   "strahlen": 24
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.2
+   ],
+   "strahlen": 24
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.2
+   ],
+   "strahlen": 24
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.2
+   ],
+   "strahlen": 23
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.0
+   ],
+   "strahlen": 21
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.2
+   ],
+   "strahlen": 21
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.2
+   ],
+   "strahlen": 20
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.0
+   ],
+   "strahlen": 17
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.0
+   ],
+   "strahlen": 16
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.2
+   ],
+   "strahlen": 16
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.5
+   ],
+   "strahlen": 15
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.8
+   ],
+   "strahlen": 15
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.2
+   ],
+   "strahlen": 15
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.2
+   ],
+   "strahlen": 14
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.3
+   ],
+   "strahlen": 13
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.8
+   ],
+   "strahlen": 12
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.8
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.0
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.6
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.5
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.9
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.0
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.5
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.7
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.5
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.8
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.5
+   ],
+   "strahlen": 11
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.5
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.3
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.8
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.9
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.0
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.8
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.5
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.6
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.5
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.2
+   ],
+   "strahlen": 10
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.6
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.5
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.4
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.9
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.1
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.1
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.3
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.8
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.9
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.7
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.5
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.5
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.5
+   ],
+   "strahlen": 9
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.3
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.7
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.9
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.6
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.5
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.7
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.6
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.9
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.5
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.9
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.8
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.9
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.7
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.0
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.6
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.7
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.6
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.6
+   ],
+   "strahlen": 8
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.6
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.4
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.8
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.7
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.9
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.6
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.0
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.1
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.1
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.7
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.0
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.1
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.7
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.5
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.7
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.8
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.6
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    2.0
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.8
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.8
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.1
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.3
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.9
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.2
+   ],
+   "strahlen": 7
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.8
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.6
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.3
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    1.4
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.6
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.4
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.3
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.4
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.3
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.4
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    2.0
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.7
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.8
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.8
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.7
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.0
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.5
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.6
+   ],
+   "strahlen": 6
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.6
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.9
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.0
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.6
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.0
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.1
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    2.0
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.4
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.3
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.7
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.9
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.5
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.5
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.9
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.0
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.6
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.3
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.9
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.8
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.6
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.9
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    1.9
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.3
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.7
+   ],
+   "strahlen": 5
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.6
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    1.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.1
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.3
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    1.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.3
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    2.0
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.1
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    0.1
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.3
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    2.0
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    1.7
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.8
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.9
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.7
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.6
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    0.4
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    1.9
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.5
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.7
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    1.9
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.3
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.8
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.8
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.7
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.5
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    1.2
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    1.2
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    1.2
+   ],
+   "strahlen": 4
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.8,
+    3.4,
+    -0.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.3
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.7
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    0.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.3
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.9,
+    3.7,
+    -0.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.2,
+    5.2,
+    2.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.0
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    2.0
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.8
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.7
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    0.5
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.3
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    2.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    2.0
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.7,
+    5.2,
+    2.1
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.5
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.3
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    0.4
+   ],
+   "strahlen": 3
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.4
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.9,
+    3.6,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.9,
+    3.5,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.8,
+    3.3,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.9,
+    3.2,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.4,
+    5.2,
+    0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    1.4
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    1.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    2.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.9,
+    5.2,
+    0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.0,
+    5.2,
+    2.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.6
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.4
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.9
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    2.0
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    1.3
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    2.0
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    0.9
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.0
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.5,
+    5.2,
+    2.0
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    0.7
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.1,
+    3.4,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.1,
+    3.6,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.1,
+    3.2,
+    -0.1
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.9,
+    5.2,
+    0.2
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.9,
+    5.2,
+    1.2
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    0.0
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    0.0
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    0.2
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    1.3
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.6,
+    5.2,
+    1.2
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.6,
+    5.2,
+    0.3
+   ],
+   "strahlen": 2
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    2.0,
+    3.6,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.8,
+    3.2,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.9,
+    3.1,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    2.0,
+    3.1,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    2.0,
+    3.5,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    2.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.6,
+    5.2,
+    2.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    1.8,
+    3.7,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.8,
+    5.2,
+    2.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.8
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.3,
+    5.2,
+    0.4
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    1.4
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.4
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    2.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    5.1,
+    5.2,
+    2.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    0.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    0.5
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    0.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    1.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    1.7
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.5,
+    5.2,
+    1.8
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "wohnen",
+   "bei": [
+    4.6,
+    5.2,
+    0.7
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.1,
+    3.5,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.0,
+    3.7,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.1,
+    3.1,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.1,
+    3.3,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "bad",
+   "bei": [
+    2.0,
+    3.6,
+    -0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.9,
+    5.2,
+    0.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.9,
+    5.2,
+    1.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.9,
+    5.2,
+    2.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    0.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    1.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    0.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    1.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    1.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    2.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.7,
+    5.2,
+    0.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    1.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    0.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    1.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    0.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    0.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    1.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    0.1
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    1.4
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    1.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    0.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    1.5
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    1.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    0.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.5,
+    5.2,
+    0.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    0.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    0.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.1,
+    5.2,
+    1.2
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.1,
+    5.2,
+    0.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.1,
+    5.2,
+    0.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    0.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.8,
+    5.2,
+    0.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.6,
+    5.2,
+    0.6
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    5.0,
+    5.2,
+    0.3
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    4.6,
+    5.2,
+    0.0
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "KAT_kueche.001",
+   "raum": "wohnen",
+   "max_cm": 49.5,
+   "box": [
+    -0.5,
+    2.19,
+    0.0,
+    2.39,
+    2.86,
+    2.3
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "KAT_kueche.002",
+   "raum": "wohnen",
+   "max_cm": 28.0,
+   "box": [
+    0.0,
+    -0.28,
+    0.0,
+    0.67,
+    2.62,
+    2.3
+   ]
+  },
+  {
+   "art": "Tuer blockiert",
+   "objekt": "NEU_waschtisch.001",
+   "raum": "bad",
+   "tuer_zu": "wohnen"
+  }
+ ]
+}
