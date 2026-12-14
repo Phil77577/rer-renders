@@ -7,3 +7,4 @@
 18:10:07   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.9, 3.6, -0.1], "strahlen": 2}
 18:10:10   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.9, 3.5, -0.1], "strahlen": 2}
 18:10:12   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.8, 3.3, -0.1], "strahlen": 2}
+18:10:14   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.9, 3.2, -0.1], "strahlen": 2}
