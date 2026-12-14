@@ -22,3 +22,4 @@
 18:10:41   - {"art": "Loch nach aussen", "raum": "bad", "bei": [2.1, 3.1, -0.1], "strahlen": 1}
 18:10:43   - {"art": "Loch nach aussen", "raum": "bad", "bei": [2.1, 3.3, -0.1], "strahlen": 1}
 18:10:45   - {"art": "Loch nach aussen", "raum": "bad", "bei": [2.0, 3.6, -0.1], "strahlen": 1}
+18:10:47   - {"art": "Moebel in Wand", "objekt": "KAT_kueche.001", "raum": "wohnen", "max_cm": 49.5, "box": [-0.5, 2.19, 0.0, 2.39, 2.86, 2.3]}
