@@ -26,3 +26,4 @@
 18:10:49   - {"art": "Moebel in Wand", "objekt": "KAT_kueche.002", "raum": "wohnen", "max_cm": 28.0, "box": [0.0, -0.28, 0.0, 0.67, 2.62, 2.3]}
 18:10:50   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
 18:11:10 Draufsicht fertig
+18:11:48 S1 wohnen pv fertig (29 s, Belichtung +1.55, Band 0.059->0.210)
