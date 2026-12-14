@@ -14,3 +14,4 @@
 18:10:23   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [2.0, 3.6, -0.1], "strahlen": 1}
 18:10:26   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.8, 3.2, -0.1], "strahlen": 1}
 18:10:28   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.9, 3.1, -0.1], "strahlen": 1}
+18:10:30   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [2.0, 3.1, -0.1], "strahlen": 1}
