@@ -3,3 +3,4 @@
 18:09:54 gebaut
 18:10:01 Selbstkontrolle: 23 Befunde
 18:10:03   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.8, 3.4, -0.1], "strahlen": 3}
+18:10:06   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.9, 3.7, -0.1], "strahlen": 3}
