@@ -66,7 +66,7 @@ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(75, 1, 0.1
 const geo = new THREE.SphereGeometry(50, 64, 40); geo.scale(-1, 1, 1);
 const mat = new THREE.MeshBasicMaterial({ color: 0x222222 }); const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
 let lon = 0, lat = 0, fov = 75, drag = null, cur = null, plan = null, cams = {};
-function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+function size() { const r = view.getBoundingClientRect(); if (r.width < r.height && fov === 75) { fov = 90; camera.fov = fov; } renderer.setSize(r.width, r.height, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
 const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
 function load(rid) {
@@ -78,11 +78,31 @@ function load(rid) {
     if (mat.map) mat.map.dispose(); mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true; document.getElementById('load').classList.remove('on');
   }, undefined, () => { document.getElementById('load').textContent = 'Bild nicht gefunden'; });
 }
-view.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, lon, lat }; view.setPointerCapture(e.pointerId); document.getElementById('hint').style.opacity = 0; });
-view.addEventListener('pointermove', e => { if (!drag) return; const k = fov / view.clientHeight; lon = drag.lon - (e.clientX - drag.x) * k; lat = Math.max(-85, Math.min(85, drag.lat + (e.clientY - drag.y) * k)); });
-view.addEventListener('pointerup', () => { drag = null; });
+// Drehen: auf dem Handy reicht ein Wisch über die ganze Breite für eine halbe Drehung (Phil 16.12.), dazu Schwung nach dem Loslassen
+let vLon = 0, vLat = 0, gyro = null;
+const gradProPx = e => { const touch = e.pointerType === 'touch' || view.clientWidth < 700; return touch ? 180 / Math.max(300, view.clientWidth) : fov / view.clientHeight; };
+view.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now() }; vLon = vLat = 0; view.setPointerCapture(e.pointerId); document.getElementById('hint').style.opacity = 0; });
+view.addEventListener('pointermove', e => { if (!drag) return; const k = gradProPx(e), dx = e.clientX - drag.lx, dy = e.clientY - drag.ly, now = performance.now(), dt = Math.max(8, now - drag.t);
+  lon -= dx * k; lat = Math.max(-85, Math.min(85, lat + dy * k)); vLon = -dx * k * 16 / dt; vLat = dy * k * 16 / dt; drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now; });
+view.addEventListener('pointerup', () => { if (drag && performance.now() - drag.t > 80) vLon = vLat = 0; drag = null; });
+view.addEventListener('pointercancel', () => { drag = null; vLon = vLat = 0; });
+// Handy bewegen zum Umschauen (Lagesensor), nur auf Knopfdruck – iPhone fragt dabei um Erlaubnis
+(function () {
+  if (!('DeviceOrientationEvent' in window) || !matchMedia('(pointer: coarse)').matches) return;
+  const b = document.createElement('button'); b.textContent = 'Handy bewegen'; b.type = 'button';
+  b.style.cssText = 'position:absolute;right:12px;bottom:12px;z-index:5;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-weight:650;font-size:13px';
+  view.parentNode.appendChild(b);
+  let basis = null;
+  const auf = ev => { if (ev.alpha == null) return; const yaw = -ev.alpha, pitch = (ev.beta || 0) - 90; if (!basis) basis = { yaw: yaw - lon, pitch: pitch - lat };
+    if (!drag) { lon = yaw - basis.yaw; lat = Math.max(-85, Math.min(85, pitch - basis.pitch)); } };
+  b.addEventListener('click', async () => {
+    if (gyro) { removeEventListener('deviceorientation', auf); gyro = null; basis = null; b.textContent = 'Handy bewegen'; return; }
+    try { if (typeof DeviceOrientationEvent.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') return; } catch (e) { return; }
+    gyro = true; basis = null; addEventListener('deviceorientation', auf); b.textContent = 'Wischen';
+  });
+})();
 view.addEventListener('wheel', e => { e.preventDefault(); fov = Math.max(35, Math.min(95, fov + e.deltaY * 0.04)); camera.fov = fov; camera.updateProjectionMatrix(); }, { passive: false });
-(function loop() { requestAnimationFrame(loop); const phi = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon); camera.lookAt(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)); renderer.render(scene, camera); })();
+(function loop() { requestAnimationFrame(loop); if (!drag && !gyro && (Math.abs(vLon) > 0.01 || Math.abs(vLat) > 0.01)) { lon += vLon; lat = Math.max(-85, Math.min(85, lat + vLat)); vLon *= 0.92; vLat *= 0.92; } const phi = THREE.MathUtils.degToRad(90 - lat), th = THREE.MathUtils.degToRad(lon); camera.lookAt(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)); renderer.render(scene, camera); })();
 function drawPlan(sp) {
   const RR = r => [r.rect].concat(r.parts || []);
   const W0 = .24, rr0 = sp.rooms.flatMap(r => [r.rect].concat(r.parts || []));
