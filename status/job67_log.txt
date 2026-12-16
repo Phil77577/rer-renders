@@ -199,3 +199,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 17:44:12 S3 kueche pv fertig (30 s, Belichtung +0.03, Band 0.186->0.190)
 17:44:54 S3 schlafen pv fertig (29 s, Belichtung +0.42, Band 0.140->0.192)
 17:45:37 S3 kind pv fertig (31 s, Belichtung +1.10, Band 0.083->0.202)
+17:45:39 Vorschau-Zeit gesamt 255 s
