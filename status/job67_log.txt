@@ -34,3 +34,4 @@
 17:00:12 S2 bad pv fertig (26 s, Belichtung -0.73, Band 0.295->0.204)
 17:00:14 Vorschau-Zeit gesamt 170 s
 17:00:16 VORSCHAU FERTIG
+17:00:23 im Viewer: wohnen
