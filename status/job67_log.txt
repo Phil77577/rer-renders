@@ -35,3 +35,4 @@
 17:00:14 Vorschau-Zeit gesamt 170 s
 17:00:16 VORSCHAU FERTIG
 17:00:23 im Viewer: wohnen
+17:00:30 im Viewer: schlafen
