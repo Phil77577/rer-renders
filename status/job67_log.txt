@@ -41,3 +41,4 @@
 17:00:48 im Viewer: bad
 17:00:53 plan.json Kameras aktualisiert
 17:00:55 ZEIGEN FERTIG
+17:02:01 Regeln [["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", "in Kueche"], ["ausstattung_bad", [["wanne", "ok"], ["wc", "W"], ["waschtisch", "N 0.8 m"]]], ["handtuch", null], ["ausstattung_kueche", [["kueche", "N"], ["kueche", "S"]]], ["essgruppe_ziel", [7.36, 3.51], [[5.87, 3.87, 8.76, 4.54], [5.95, 2.49, 8.85, 3.16]], [[5.28, 2.86, 6.38, 3.96], [5.83, 2.86, 6.63, 3.95]], [5.83, 2.49, 8.89, 4.54]], ["essgruppe_kueche", null], ["bett", ["N", 1.45]], ["schrank", ["S", 1.2]], ["kinderbett", "S"], ["schreibtisch", "N"], ["kommode", "S"], ["baumregal", "S"]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
