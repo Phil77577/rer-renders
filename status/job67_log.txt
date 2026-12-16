@@ -59,3 +59,4 @@
 17:06:58 VORSCHAU FERTIG
 17:07:06 im Viewer: wohnen
 17:07:12 im Viewer: flur
+17:07:19 im Viewer: bad
