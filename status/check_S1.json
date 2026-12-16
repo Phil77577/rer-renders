@@ -1,20 +1,6 @@
 {
- "anzahl": 2,
+ "anzahl": 1,
  "fehler": [
-  {
-   "art": "Moebel in Wand",
-   "objekt": "KAT_sofa3.001",
-   "raum": "wohnen",
-   "max_cm": 1.9,
-   "box": [
-    2.18,
-    0.0,
-    0.0,
-    4.46,
-    0.94,
-    0.95
-   ]
-  },
   {
    "art": "Tuer blockiert",
    "objekt": "NEU_waschtisch.001",
