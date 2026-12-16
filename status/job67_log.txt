@@ -87,3 +87,4 @@
 17:13:43 Draufsicht fertig
 17:14:20 S2 wohnen pv fertig (28 s, Belichtung +1.56, Band 0.058->0.212)
 17:14:57 S2 schlafen pv fertig (29 s, Belichtung +0.91, Band 0.097->0.198)
+17:15:35 S2 flur pv fertig (30 s, Belichtung +0.49, Band 0.133->0.193)
