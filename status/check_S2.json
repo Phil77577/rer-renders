@@ -1,12 +1,6 @@
 {
- "anzahl": 2,
+ "anzahl": 1,
  "fehler": [
-  {
-   "art": "Tuer blockiert",
-   "objekt": "NEU_eingangstuer.001",
-   "raum": "flur",
-   "tuer_zu": "bad"
-  },
   {
    "art": "Tuer blockiert",
    "objekt": "NEU_waschtisch.001",
