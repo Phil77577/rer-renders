@@ -71,3 +71,4 @@
 17:08:55 Selbstkontrolle: 2 Befunde
 17:08:56   - {"art": "Tuer blockiert", "objekt": "NEU_eingangstuer.001", "raum": "flur", "tuer_zu": "bad"}
 17:08:58   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "flur"}
+17:09:17 Draufsicht fertig
