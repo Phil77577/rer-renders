@@ -16,3 +16,4 @@
 16:55:27 VORSCHAU FERTIG
 16:55:36 im Viewer: wohnen
 16:55:42 im Viewer: bad
+16:55:49 im Viewer: schlafen
