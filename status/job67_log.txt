@@ -47,3 +47,4 @@
 17:02:15 Selbstkontrolle: 3 Befunde
 17:02:17   - {"art": "Moebel vor Fenster", "objekt": "KAT_kueche.002", "raum": "kueche", "fenster": "E 3.279", "ueberlappung_cm": 43, "hoehe_ueber_bruestung_cm": 140}
 17:02:19   - {"art": "Tuer blockiert", "objekt": "KAT_kueche.002", "raum": "kueche", "tuer_zu": "flur"}
+17:02:21   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "flur"}
