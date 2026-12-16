@@ -18,3 +18,4 @@
 16:55:42 im Viewer: bad
 16:55:49 im Viewer: schlafen
 16:55:53 plan.json Kameras aktualisiert
+16:55:55 ZEIGEN FERTIG
