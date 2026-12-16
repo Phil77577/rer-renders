@@ -13,3 +13,4 @@
 16:54:50 S1 bad pv fertig (28 s, Belichtung -1.07, Band 0.347->0.218)
 16:55:23 S1 schlafen pv fertig (26 s, Belichtung +0.98, Band 0.092->0.199)
 16:55:25 Vorschau-Zeit gesamt 103 s
+16:55:27 VORSCHAU FERTIG
