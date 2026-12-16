@@ -2,3 +2,4 @@
 16:52:26 im Viewer: schlafen
 16:52:30 plan.json Kameras aktualisiert
 16:52:31 ZEIGEN FERTIG
+16:53:08 Regeln [["ausstattung_wohnen", [["kueche", "W gestaucht 4 %"], ["kueche", "weggelassen \u2013 keine Wand lang genug"]]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", [5.47, 1.05]], ["sideboard", null], ["ausstattung_bad", [["wanne", "ok"], ["wc", "W"], ["waschtisch", "S 0.8 m"]]], ["handtuch", null], ["bett", ["E", 2.45]], ["schrank", ["N", 2.4]]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
