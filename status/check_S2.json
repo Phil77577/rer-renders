@@ -1,14 +1,6 @@
 {
- "anzahl": 3,
+ "anzahl": 2,
  "fehler": [
-  {
-   "art": "Moebel vor Fenster",
-   "objekt": "KAT_kueche.001",
-   "raum": "kueche",
-   "fenster": "E 3.007",
-   "ueberlappung_cm": 18,
-   "hoehe_ueber_bruestung_cm": 140
-  },
   {
    "art": "Tuer blockiert",
    "objekt": "NEU_eingangstuer.001",
