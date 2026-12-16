@@ -2,3 +2,4 @@
 16:49:11 Kameras {"wohnen": [4.27, 2.83, 1.5], "bad": [0.9, 3.86, 1.5], "schlafen": [7.57, 2.4, 1.5]} Abstaende {"wohnen": [1.96, 1.0, 0.75], "bad": [0.36, 0.25, 0.35], "schlafen": [1.82, 0.46, 0.75]}
 16:49:13 gebaut
 16:49:20 Selbstkontrolle: 22 Befunde
+16:49:22   - {"art": "Loch nach aussen", "raum": "wohnen", "bei": [1.8, 3.4, -0.1], "strahlen": 3}
