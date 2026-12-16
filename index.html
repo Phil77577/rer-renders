@@ -1271,7 +1271,7 @@ function roomPath(t, from, to) {
   tc.addEventListener('pointerdown', e => { if (tdrag) return; tc.setPointerCapture(e.pointerId); tdrag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() }; look.vy = look.vp = 0; look.ty = look.yaw; look.tp = look.pitch; });
   tc.addEventListener('pointermove', e => {
     if (!tdrag || e.pointerId !== tdrag.id || (tour && tour.anim)) return;
-    const k = 0.0034 * (tcam.fov / 72) * (tourEl.clientWidth < 700 ? 1.3 : 1), dx = e.clientX - tdrag.x, dy = e.clientY - tdrag.y;
+    const k = (tourEl.clientWidth < 700 || e.pointerType === 'touch') ? Math.PI / Math.max(300, tourEl.clientWidth) : 0.0034 * (tcam.fov / 72), dx = e.clientX - tdrag.x, dy = e.clientY - tdrag.y;   // Handy: ein Wisch über die Breite = halbe Drehung (Phil 16.12.)
     look.ty += dx * k; look.tp = Math.max(-1.1, Math.min(1.1, look.tp + dy * k));
     look.vy = dx * k * 0.5; look.vp = dy * k * 0.5; tdrag.x = e.clientX; tdrag.y = e.clientY;
     if (Math.hypot(e.clientX - tdrag.sx, e.clientY - tdrag.sy) > 10) $('#tourHint').classList.add('gone');
