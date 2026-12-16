@@ -167,3 +167,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 17:33:50 im Viewer: wohnen
 17:33:58 im Viewer: bad
 17:34:05 im Viewer: schlafen
+17:34:09 plan.json Kameras aktualisiert
