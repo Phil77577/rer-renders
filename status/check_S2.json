@@ -1,11 +1,4 @@
 {
- "anzahl": 1,
- "fehler": [
-  {
-   "art": "Tuer blockiert",
-   "objekt": "NEU_handtuchhalter.001",
-   "raum": "bad",
-   "tuer_zu": "flur"
-  }
- ]
+ "anzahl": 0,
+ "fehler": []
 }
