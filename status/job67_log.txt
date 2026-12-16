@@ -58,3 +58,4 @@
 17:06:57 Vorschau-Zeit gesamt 251 s
 17:06:58 VORSCHAU FERTIG
 17:07:06 im Viewer: wohnen
+17:07:12 im Viewer: flur
