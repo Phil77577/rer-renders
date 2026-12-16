@@ -3,7 +3,7 @@
  "fehler": [
   {
    "art": "Tuer blockiert",
-   "objekt": "NEU_waschtisch.001",
+   "objekt": "NEU_handtuchhalter.001",
    "raum": "bad",
    "tuer_zu": "flur"
   }
