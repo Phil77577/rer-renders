@@ -26,3 +26,4 @@
 16:50:00   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
 16:50:18 Draufsicht fertig
 16:50:52 S1 wohnen pv fertig (25 s, Belichtung +1.62, Band 0.056->0.211)
+16:51:28 S1 bad pv fertig (28 s, Belichtung -1.06, Band 0.346->0.218)
