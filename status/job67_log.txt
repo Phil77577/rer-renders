@@ -125,3 +125,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 17:20:48 S1 schlafen pv fertig (25 s, Belichtung +0.98, Band 0.092->0.199)
 17:20:51 Vorschau-Zeit gesamt 103 s
 17:20:53 VORSCHAU FERTIG
+17:21:50 Regeln [["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", [4.7, 6.12], 1.4], ["sideboard", null], ["bett", ["N", 7.85]], ["schrank", ["W", 2.4]], ["ausstattung_kueche", [["kueche", "S gestaucht 12 %"]]], ["essgruppe_ziel", [8.35, 3.48], [[6.75, 1.86, 9.3, 2.53]], [[6.16, 2.36, 7.26, 3.46], [6.71, 2.5, 7.51, 3.33]], [6.71, 1.86, 9.99, 4.23]], ["essgruppe_kueche", "im Wohnzimmer"], ["ausstattung_bad", [["wanne", "ok"], ["wc", "N"], ["waschtisch", "S 0.8 m"]]], ["handtuch", "N"]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
