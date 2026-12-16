@@ -38,3 +38,4 @@
 17:00:30 im Viewer: schlafen
 17:00:36 im Viewer: flur
 17:00:42 im Viewer: kueche
+17:00:48 im Viewer: bad
