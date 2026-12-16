@@ -82,3 +82,4 @@
 17:13:10 Regeln [["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", [4.7, 6.12], 1.4], ["sideboard", null], ["bett", ["N", 7.85]], ["schrank", ["W", 2.4]], ["ausstattung_kueche", [["kueche", "S gestaucht 12 %"]]], ["essgruppe_ziel", [8.35, 3.48], [[6.75, 1.86, 9.3, 2.53]], [[6.16, 2.36, 7.26, 3.46], [6.71, 2.5, 7.51, 3.33]], [6.71, 1.86, 9.99, 4.23]], ["essgruppe_kueche", "im Wohnzimmer"], ["ausstattung_bad", [["wanne", "ok"], ["wc", "N"], ["waschtisch", "S 0.8 m"]]], ["handtuch", "N"]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
 17:13:12 Kameras {"wohnen": [2.75, 6.42, 1.5], "schlafen": [7.85, 5.67, 1.5], "flur": [5.49, 2.51, 1.5], "kueche": [8.36, 3.66, 1.5], "bad": [8.44, 1.05, 1.5]} Abstaende {"wohnen": [1.86, 1.01, 0.75], "schlafen": [1.51, 0.49, 0.75], "flur": [1.26, 9, 0.75], "kueche": [1.13, 2.0, 0.75], "bad": [0.51, 0.3, 0.5]}
 17:13:14 gebaut
+17:13:22 Selbstkontrolle: 1 Befunde
