@@ -40,3 +40,4 @@
 17:00:42 im Viewer: kueche
 17:00:48 im Viewer: bad
 17:00:53 plan.json Kameras aktualisiert
+17:00:55 ZEIGEN FERTIG
