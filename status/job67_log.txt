@@ -72,3 +72,4 @@
 17:08:56   - {"art": "Tuer blockiert", "objekt": "NEU_eingangstuer.001", "raum": "flur", "tuer_zu": "bad"}
 17:08:58   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "flur"}
 17:09:17 Draufsicht fertig
+17:09:50 S2 wohnen pv fertig (24 s, Belichtung +1.56, Band 0.058->0.212)
