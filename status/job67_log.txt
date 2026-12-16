@@ -9,3 +9,4 @@
 16:53:21   - {"art": "Moebel in Wand", "objekt": "KAT_sofa3.001", "raum": "wohnen", "max_cm": 1.9, "box": [2.18, 0.0, 0.0, 4.46, 0.94, 0.95]}
 16:53:23   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
 16:53:41 Draufsicht fertig
+16:54:14 S1 wohnen pv fertig (25 s, Belichtung +1.61, Band 0.056->0.211)
