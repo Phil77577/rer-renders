@@ -93,3 +93,4 @@
 17:15:52 gebaut
 17:16:01 Selbstkontrolle: 2 Befunde
 17:16:03   - {"art": "Moebel in Wand", "objekt": "KAT_sofa3.001", "raum": "wohnen", "max_cm": 1.9, "box": [2.18, 0.0, 0.0, 4.46, 0.94, 0.95]}
+17:16:06   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
