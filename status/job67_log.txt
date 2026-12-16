@@ -52,3 +52,4 @@
 17:03:27 S3 wohnen pv fertig (30 s, Belichtung +1.46, Band 0.062->0.211)
 17:04:10 S3 flur pv fertig (31 s, Belichtung -0.07, Band 0.199->0.190)
 17:04:53 S3 bad pv fertig (31 s, Belichtung -1.30, Band 0.386->0.230)
+17:05:33 S3 kueche pv fertig (28 s, Belichtung -0.50, Band 0.259->0.197)
