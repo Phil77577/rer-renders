@@ -62,3 +62,4 @@
 17:07:19 im Viewer: bad
 17:07:25 im Viewer: kueche
 17:07:32 im Viewer: schlafen
+17:07:38 im Viewer: kind
