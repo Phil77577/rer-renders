@@ -55,3 +55,4 @@
 17:05:33 S3 kueche pv fertig (28 s, Belichtung -0.50, Band 0.259->0.197)
 17:06:13 S3 schlafen pv fertig (29 s, Belichtung +0.40, Band 0.143->0.191)
 17:06:55 S3 kind pv fertig (30 s, Belichtung +1.09, Band 0.084->0.202)
+17:06:57 Vorschau-Zeit gesamt 251 s
