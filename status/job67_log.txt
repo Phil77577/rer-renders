@@ -63,3 +63,4 @@
 17:07:25 im Viewer: kueche
 17:07:32 im Viewer: schlafen
 17:07:38 im Viewer: kind
+17:07:42 plan.json Kameras aktualisiert
