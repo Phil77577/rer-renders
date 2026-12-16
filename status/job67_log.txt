@@ -95,3 +95,18 @@
 17:16:03   - {"art": "Moebel in Wand", "objekt": "KAT_sofa3.001", "raum": "wohnen", "max_cm": 1.9, "box": [2.18, 0.0, 0.0, 4.46, 0.94, 0.95]}
 17:16:06   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
 17:16:11 S2 kueche pv fertig (28 s, Belichtung +0.43, Band 0.140->0.191)
+17:16:27 FEHLER Traceback (most recent call last):
+  File "/Users/philrose/Documents/RER_Wohnungsnavigator/rer_job67.py", line 325, in <module>
+    topview66(); log("Draufsicht fertig")
+    ~~~~~~~~~^^
+  File "/Users/philrose/Documents/RER_Wohnungsnavigator/rer_job67.py", line 299, in topview66
+    p=os.path.join(ROOT,'renders','top_%s.jpg'%TYP); sc.render.filepath=p; bpy.ops.render.render(write_still=True); put_retry(p,'status/top_%s.jpg'%TYP)
+                                                                           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Command buffer not completed. status = 5. (PSO_GENERIC.integrator_queued_paths_array):
+Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)" UserInfo={NSLocalizedDescription=Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory), NSUnderlyingError=0xb6e73c570 {Error Domain=IOGPUCommandQueueErrorDomain Code=8 "(null)"}}
+
+Error: Command buffer not completed. status = 5. (PSO_GENERIC.integrator_queued_paths_array):
+Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)" UserInfo={NSLocalizedDescription=Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory), NSUnderlyingError=0xb6e73c570 {Error Domain=IOGPUCommandQueueErrorDomain Code=8 "(null)"}}
+
+
+
