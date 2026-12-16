@@ -78,3 +78,4 @@
 17:11:30 S2 kueche pv fertig (27 s, Belichtung +0.43, Band 0.140->0.191)
 17:12:03 S2 bad pv fertig (26 s, Belichtung -0.73, Band 0.294->0.204)
 17:12:05 Vorschau-Zeit gesamt 166 s
+17:12:07 VORSCHAU FERTIG
