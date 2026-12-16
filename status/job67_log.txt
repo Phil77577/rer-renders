@@ -110,3 +110,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 
 
 
+17:16:57 S2 bad pv fertig (29 s, Belichtung -0.57, Band 0.270->0.199)
