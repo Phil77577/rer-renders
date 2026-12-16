@@ -84,3 +84,4 @@
 17:13:14 gebaut
 17:13:22 Selbstkontrolle: 1 Befunde
 17:13:24   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "flur"}
+17:13:43 Draufsicht fertig
