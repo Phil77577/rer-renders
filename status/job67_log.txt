@@ -14,3 +14,4 @@
 16:55:23 S1 schlafen pv fertig (26 s, Belichtung +0.98, Band 0.092->0.199)
 16:55:25 Vorschau-Zeit gesamt 103 s
 16:55:27 VORSCHAU FERTIG
+16:55:36 im Viewer: wohnen
