@@ -88,3 +88,4 @@
 17:14:20 S2 wohnen pv fertig (28 s, Belichtung +1.56, Band 0.058->0.212)
 17:14:57 S2 schlafen pv fertig (29 s, Belichtung +0.91, Band 0.097->0.198)
 17:15:35 S2 flur pv fertig (30 s, Belichtung +0.49, Band 0.133->0.193)
+17:15:46 Regeln [["ausstattung_wohnen", [["kueche", "W gestaucht 4 %"], ["kueche", "weggelassen \u2013 keine Wand lang genug"]]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", [5.47, 1.05], 1.6], ["sideboard", null], ["ausstattung_bad", [["wanne", "ok"], ["wc", "W"], ["waschtisch", "S 0.8 m"]]], ["handtuch", null], ["bett", ["E", 2.45]], ["schrank", ["N", 2.4]]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
