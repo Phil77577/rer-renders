@@ -287,3 +287,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 15:06:29   - {"art": "Loch nach aussen", "raum": "schlafen", "bei": [3.9, -0.1, 2.8], "strahlen": 1}
 15:06:47 Draufsicht fertig
 15:07:27 S3 wohnen pv fertig (27 s, Belichtung +1.60, Band 0.056->0.213)
+15:08:43 Regeln [["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", [4.7, 7.02], 1.4], ["sideboard", null], ["bett", ["S", 8.05, "nachttische 2"]], ["schrank", ["W", 2.4]], ["ausstattung_kueche", [["kueche", "S gestaucht 12 %"]]], ["essgruppe_ziel", [8.35, 3.48], [[6.75, 1.86, 9.3, 2.53]], [[6.16, 2.36, 7.26, 3.46], [6.71, 2.5, 7.51, 3.33]], [6.71, 1.86, 9.99, 4.23]], ["essgruppe_kueche", "im Wohnzimmer"], ["ausstattung_bad", [["wanne", "ok"], ["wc", "N"], ["waschtisch", "W 0.8 m"], ["spiegel", 0.65]]], ["handtuch", null]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
