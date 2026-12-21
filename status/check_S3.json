@@ -1,61 +1,85 @@
 {
- "anzahl": 4,
+ "anzahl": 8,
  "fehler": [
   {
-   "art": "Moebel in Wand",
-   "objekt": "Wanne Rand",
-   "raum": "bad",
-   "max_cm": 1.5,
-   "box": [
-    8.14,
-    4.7,
-    0.55,
-    8.89,
-    4.78,
-    0.58
-   ]
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    4.1,
+    2.9
+   ],
+   "strahlen": 1
   },
   {
-   "art": "Moebel in Wand",
-   "objekt": "Wanne Rand.001",
-   "raum": "bad",
-   "max_cm": 1.5,
-   "box": [
-    8.14,
-    6.01,
-    0.55,
-    8.89,
-    6.09,
-    0.58
-   ]
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    4.6,
+    2.9
+   ],
+   "strahlen": 1
   },
   {
-   "art": "Moebel in Wand",
-   "objekt": "Wanne Schuerze",
-   "raum": "bad",
-   "max_cm": 1.5,
-   "box": [
-    8.14,
-    4.7,
-    0.0,
-    8.89,
-    4.78,
-    0.55
-   ]
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    2.1,
+    2.9
+   ],
+   "strahlen": 1
   },
   {
-   "art": "Moebel in Wand",
-   "objekt": "Wanne Schuerze.001",
-   "raum": "bad",
-   "max_cm": 1.5,
-   "box": [
-    8.14,
-    6.01,
-    0.0,
-    8.89,
-    6.09,
-    0.55
-   ]
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    5.1,
+    2.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    2.6,
+    2.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    3.0,
+    2.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "flur",
+   "bei": [
+    6.3,
+    3.5,
+    2.9
+   ],
+   "strahlen": 1
+  },
+  {
+   "art": "Loch nach aussen",
+   "raum": "schlafen",
+   "bei": [
+    3.9,
+    -0.1,
+    2.8
+   ],
+   "strahlen": 1
   }
  ]
 }
