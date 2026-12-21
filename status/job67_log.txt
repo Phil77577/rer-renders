@@ -499,3 +499,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 00:32:45 VORSCHAU FERTIG
 00:32:54 im Viewer: wohnen
 00:33:00 im Viewer: flur
+00:33:06 im Viewer: bad
