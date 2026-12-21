@@ -396,3 +396,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 21:27:23 S2 bad pv fertig (27 s, Belichtung -0.41, Band 0.246->0.195)
 21:27:26 Vorschau-Zeit gesamt 171 s
 21:27:28 VORSCHAU FERTIG
+21:28:22 Regeln [["ausstattung_wohnen", [["kueche", "W gestaucht 4 %"], ["kueche", "weggelassen \u2013 keine Wand lang genug"]]], ["kueche", null], ["tv", "N"], ["sofa", "wand"], ["essgruppe", [5.47, 1.05], 1.6], ["sideboard", null], ["ausstattung_bad", [["wanne", "ok"], ["wc", "W"], ["waschtisch", "S 0.8 m klein"], ["beckenrand", 0.86], ["spiegel", 0.54]]], ["handtuch", null], ["bett", ["E", 2.45, "nachttische 2"]], ["schrank", ["W", 2.4]]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
