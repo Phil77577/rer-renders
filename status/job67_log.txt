@@ -281,3 +281,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 15:06:18   - {"art": "Loch nach aussen", "raum": "flur", "bei": [6.3, 4.6, 2.9], "strahlen": 1}
 15:06:20   - {"art": "Loch nach aussen", "raum": "flur", "bei": [6.3, 2.1, 2.9], "strahlen": 1}
 15:06:22   - {"art": "Loch nach aussen", "raum": "flur", "bei": [6.3, 5.1, 2.9], "strahlen": 1}
+15:06:23   - {"art": "Loch nach aussen", "raum": "flur", "bei": [6.3, 2.6, 2.9], "strahlen": 1}
