@@ -266,3 +266,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 15:01:18 gebaut
 15:01:26 Selbstkontrolle: 0 Befunde
 15:01:44 Draufsicht fertig
+15:02:18 S2 wohnen pv fertig (25 s, Belichtung +1.53, Band 0.059->0.212)
