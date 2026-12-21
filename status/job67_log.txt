@@ -214,3 +214,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 13:42:00 gebaut
 13:42:07 Selbstkontrolle: 1 Befunde
 13:42:09   - {"art": "Tuer blockiert", "objekt": "NEU_waschtisch.001", "raum": "bad", "tuer_zu": "wohnen"}
+13:42:28 Draufsicht fertig
