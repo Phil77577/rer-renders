@@ -613,3 +613,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 20:52:17 Selbstkontrolle: 8 Befunde
 20:52:20   - {"art": "Tuer blockiert", "objekt": "KAT_tvschrank.001", "raum": "wohnen", "tuer_zu": "flur"}
 20:52:22   - {"art": "Moebel in Wand", "objekt": "Wanne Becken", "raum": "bad", "max_cm": 4.8, "box": [0.08, 2.35, 0.16, 1.48, 2.94, 0.58]}
+20:52:24   - {"art": "Moebel in Wand", "objekt": "Wanne Rand.001", "raum": "kueche", "max_cm": 2.0, "box": [0.0, 2.94, 0.55, 1.56, 3.02, 0.58]}
