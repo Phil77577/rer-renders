@@ -644,3 +644,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 21:02:47 Kameras {"wohnen": [2.1, 5.49, 1.5], "flur": [5.03, 4.26, 1.5], "bad": [6.99, 5.75, 1.5], "kueche": [8.58, 3.49, 1.5], "schlafen": [3.0, 1.95, 1.5], "kind": [7.15, 0.55, 1.5]} Abstaende {"wohnen": [1.86, 1.03, 0.75], "flur": [0.84, 1.0, 0.75], "bad": [0.59, 0.6, 0.35], "kueche": [0.38, 1.16, 0.35], "schlafen": [1.31, 0.61, 0.75], "kind": [1.94, 0.45, 0.75]}
 21:02:50 gebaut
 21:02:59 Selbstkontrolle: 1 Befunde
+21:03:02   - {"art": "Tuer blockiert", "objekt": "KAT_kueche.002", "raum": "kueche", "tuer_zu": "flur"}
