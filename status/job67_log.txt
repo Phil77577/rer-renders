@@ -616,3 +616,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 20:52:24   - {"art": "Moebel in Wand", "objekt": "Wanne Rand.001", "raum": "kueche", "max_cm": 2.0, "box": [0.0, 2.94, 0.55, 1.56, 3.02, 0.58]}
 20:52:26   - {"art": "Moebel in Wand", "objekt": "Wanne Rand.002", "raum": "bad", "max_cm": 5.0, "box": [0.0, 2.27, 0.55, 0.08, 3.02, 0.58]}
 20:52:28   - {"art": "Moebel in Wand", "objekt": "Wanne Rand.003", "raum": "bad", "max_cm": 5.0, "box": [1.48, 2.27, 0.55, 1.56, 3.02, 0.58]}
+20:52:31   - {"art": "Moebel in Wand", "objekt": "Wanne Schuerze.001", "raum": "kueche", "max_cm": 2.0, "box": [0.08, 2.94, 0.0, 1.48, 3.02, 0.55]}
