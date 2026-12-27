@@ -1,0 +1,109 @@
+{
+ "anzahl": 8,
+ "fehler": [
+  {
+   "art": "Tuer blockiert",
+   "objekt": "KAT_tvschrank.001",
+   "raum": "wohnen",
+   "tuer_zu": "flur"
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Becken",
+   "raum": "bad",
+   "max_cm": 4.8,
+   "box": [
+    0.08,
+    2.35,
+    0.16,
+    1.48,
+    2.94,
+    0.58
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Rand.001",
+   "raum": "kueche",
+   "max_cm": 2.0,
+   "box": [
+    0.0,
+    2.94,
+    0.55,
+    1.56,
+    3.02,
+    0.58
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Rand.002",
+   "raum": "bad",
+   "max_cm": 5.0,
+   "box": [
+    0.0,
+    2.27,
+    0.55,
+    0.08,
+    3.02,
+    0.58
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Rand.003",
+   "raum": "bad",
+   "max_cm": 5.0,
+   "box": [
+    1.48,
+    2.27,
+    0.55,
+    1.56,
+    3.02,
+    0.58
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Schuerze.001",
+   "raum": "kueche",
+   "max_cm": 2.0,
+   "box": [
+    0.08,
+    2.94,
+    0.0,
+    1.48,
+    3.02,
+    0.55
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Schuerze.002",
+   "raum": "bad",
+   "max_cm": 5.0,
+   "box": [
+    0.0,
+    2.27,
+    0.0,
+    0.08,
+    3.02,
+    0.55
+   ]
+  },
+  {
+   "art": "Moebel in Wand",
+   "objekt": "Wanne Schuerze.003",
+   "raum": "bad",
+   "max_cm": 5.0,
+   "box": [
+    1.48,
+    2.27,
+    0.0,
+    1.56,
+    3.02,
+    0.55
+   ]
+  }
+ ]
+}
