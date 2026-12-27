@@ -620,3 +620,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 20:52:33   - {"art": "Moebel in Wand", "objekt": "Wanne Schuerze.002", "raum": "bad", "max_cm": 5.0, "box": [0.0, 2.27, 0.0, 0.08, 3.02, 0.55]}
 20:52:36   - {"art": "Moebel in Wand", "objekt": "Wanne Schuerze.003", "raum": "bad", "max_cm": 5.0, "box": [1.48, 2.27, 0.0, 1.56, 3.02, 0.55]}
 20:52:58 Draufsicht fertig
+20:53:40 S6 wohnen pv fertig (32 s, Belichtung +1.80, Band 0.048->0.217)
