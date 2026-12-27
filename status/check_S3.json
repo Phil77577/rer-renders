@@ -1,11 +1,4 @@
 {
- "anzahl": 1,
- "fehler": [
-  {
-   "art": "Tuer blockiert",
-   "objekt": "KAT_kueche.002",
-   "raum": "kueche",
-   "tuer_zu": "flur"
-  }
- ]
+ "anzahl": 0,
+ "fehler": []
 }
