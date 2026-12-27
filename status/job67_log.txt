@@ -625,3 +625,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 20:54:55 S6 kueche pv fertig (29 s, Belichtung -0.11, Band 0.204->0.191)
 20:55:33 S6 flur pv fertig (29 s, Belichtung -0.38, Band 0.243->0.194)
 20:56:10 S6 schlafen2 pv fertig (28 s, Belichtung +0.48, Band 0.135->0.192)
+20:56:48 S6 bad pv fertig (28 s, Belichtung -0.81, Band 0.308->0.205)
