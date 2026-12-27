@@ -685,3 +685,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 21:24:13   - {"art": "Tuer blockiert", "objekt": "KAT_tvschrank.001", "raum": "wohnen", "tuer_zu": "flur"}
 21:24:16   - {"art": "Moebel in Wand", "objekt": "NEU_waschtisch.001", "raum": "bad", "max_cm": 4.9, "box": [1.36, 2.4, 0.41, 2.22, 2.86, 1.83]}
 21:24:33 Draufsicht fertig
+21:25:12 S6 wohnen pv fertig (28 s, Belichtung +1.80, Band 0.048->0.217)
