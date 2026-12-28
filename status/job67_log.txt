@@ -785,3 +785,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 22:04:50 im Viewer: bad
 22:04:55 plan.json Kameras aktualisiert
 22:04:58 ZEIGEN FERTIG
+16:18:05 Regeln [["ausstattung_wohnen", [["kueche", "N +0.60 m"]]], ["tv", "E (Raumteil)"], ["sofa", "frei 2.2 m vor TV"], ["essgruppe", [0.85, 1.0], 1.6], ["wohnen_v2", "ok"], ["bett", ["S", 10.35, "nachttische 2"]], ["schrank", ["N", 2.4]], ["ausstattung_bad", [["dusche", "Ecke"], ["wc", "S"], ["waschtisch", "W 0.9 m"], ["beckenrand", 0.9], ["spiegel", 0.68]]], ["handtuch", "E"]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
