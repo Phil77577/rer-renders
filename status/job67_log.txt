@@ -846,3 +846,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 16:48:02 gebaut
 16:48:15 Selbstkontrolle: 0 Befunde
 16:48:37 Draufsicht fertig
+16:49:36 S5 kind pv fertig (40 s, Belichtung +0.73, Band 0.111->0.195)
