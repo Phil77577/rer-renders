@@ -855,3 +855,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 16:55:41 S5 kind2 pv fertig (47 s, Belichtung +1.33, Band 0.069->0.207)
 16:55:45 Vorschau-Zeit gesamt 424 s
 16:55:47 VORSCHAU FERTIG
+16:57:19 Regeln [["tv", "N"], ["sofa", "wand 1.6 m vor TV"], ["essgruppe", [0.85, 6.41], 1.6], ["wohnen_v2", "ok"], ["bett", ["W", 6.88, "nachttische 2"]], ["schrank", ["N", 2.4]], ["ausstattung_kueche", [["kueche", "N"]]], ["essgruppe_ziel", [1.96, 3.63], [[0.99, 4.49, 3.89, 5.16]], [], [0.0, 2.97, 3.93, 5.16]], ["essgruppe_kueche", "im Wohnzimmer"], ["bett", ["S", 8.36, "nachttische 2"]], ["schrank", ["N", 1.2]], ["ausstattung_bad", [["wanne", "ok gek\u00fcrzt auf 1.45 m (Waschtisch)"], ["wc", "W"], ["waschtisch", "N 0.8 m"], ["beckenrand", 0.9], ["spiegel", 0.54]]], ["handtuch", "S"]] | Stil ["wand", "eiche-hell", "kueche-weiss"]
