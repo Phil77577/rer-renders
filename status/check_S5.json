@@ -1,4 +1,19 @@
 {
- "anzahl": 0,
- "fehler": []
+ "anzahl": 1,
+ "fehler": [
+  {
+   "art": "Moebel in Wand",
+   "objekt": "KAT_tvschrank.001",
+   "raum": "wohnen",
+   "max_cm": 3.3,
+   "box": [
+    0.0,
+    5.1,
+    0.3,
+    0.4,
+    6.9,
+    0.65
+   ]
+  }
+ ]
 }
