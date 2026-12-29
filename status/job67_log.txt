@@ -923,3 +923,4 @@ Error Domain=MTLCommandBufferErrorDomain Code=8 "Insufficient Memory (00000008:k
 00:56:46 Kameras {"wohnen": [1.45, 2.75, 1.5], "schlafen": [10.11, 3.1, 1.5], "bad": [7.51, 1.96, 1.5]} Abstaende {"wohnen": [1.24, 0.97, 0.75], "schlafen": [0.92, 1.0, 0.75], "bad": [0.65, 1.06, 0.6]}
 00:56:49 gebaut
 00:57:00 Selbstkontrolle: 0 Befunde
+00:57:23 DRAUFSICHT FERTIG
